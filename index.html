@@ -543,7 +543,13 @@
     <a href="#top" id="to-home" aria-label="Back to top" data-label-zh="回到顶部"><span data-zh="回到顶部">Back to top</span><i data-icon="up"></i></a>
     <section id="visitor-panel" aria-labelledby="visitor-atlas" hidden>
       <div class="visitor-body">
-        <p class="visitor-wait" role="status" data-zh="正在加载地图…">Loading map…</p>
+        <div id="visitor-map" hidden>
+          <span class="visitor-wait" role="status" data-zh="正在加载地图…">Loading map…</span>
+        </div>
+        <div class="visitor-info">
+          <span id="visitor-caption" data-zh="按国家或地区汇总访客数">Visitors by country or region</span>
+          <a id="visitor-source" href="https://cloud.umami.is/share/TEleaFmrf8VKkQox" rel="noopener noreferrer" target="_blank"><span data-zh="在 Umami 查看">Open in Umami</span><i data-icon="arrow-up"></i></a>
+        </div>
       </div>
     </section>
   </footer>

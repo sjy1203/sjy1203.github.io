@@ -11,10 +11,10 @@ My research spans medical AI, graph learning and language model architecture. Ex
 - [ITT](https://sjy1203.github.io/itt/) — Which tokens need another pass?
 - [ERNIE 5.0](https://sjy1203.github.io/ernie5/) — How can one model support different compute budgets?
 
-The [Visitor Atlas preview](https://sjy1203.github.io/?lang=en#visitor-preview) uses sample data. [Umami](https://umami.is/privacy-faq) analytics stay private.
+The [Visitor Atlas](https://sjy1203.github.io/?lang=en#visitor-atlas) shows visitor counts by country or region. The full [Umami](https://umami.is/privacy-faq) dashboard stays private.
 
 ## Local preview
 
 Run `python3 -m http.server 8000 --bind 127.0.0.1` and open [localhost](http://127.0.0.1:8000/). After editing [the publication index](atlas/papers.json), run `python3 package.py ../dist` to rebuild the site and create an offline copy.
 
-Design inspired by [Sebastian Raschka](https://sebastianraschka.com/) and [Tim Xu](https://timxsy.com/). Map data from [Natural Earth](https://www.naturalearthdata.com/). [Font licenses](FONT-LICENSES.txt).
+Design inspired by [Sebastian Raschka](https://sebastianraschka.com/) and [Tim Xu](https://timxsy.com/). [Font licenses](FONT-LICENSES.txt).

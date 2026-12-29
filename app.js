@@ -105,7 +105,7 @@
     localize();
     if(study)showStudy(true);
     if(keepFooter)requestAnimationFrame(()=>{
-      const follow=()=>{if(!visitorPanel.hidden)visitorPanel.closest('footer').scrollIntoView({block:'end'})};
+      const follow=()=>{if(!visitorPanel.hidden)$('visitor-atlas').scrollIntoView({block:'start'})};
       follow();
       document.fonts?.ready.then(follow);
     });
@@ -462,7 +462,7 @@
     const folds=new Map();
     const settle=()=>Array.from(folds.values()).forEach(finish=>finish());
     const box=el=>el.getBoundingClientRect();
-    function unfold(control,panels,open,apply,{base=0,anchor=null,items=[]}={}){
+    function unfold(control,panels,open,apply,{base=0,anchor=null,items=[],fit=false}={}){
       const previous=folds.get(control);
       const from=panels.map(panel=>box(panel).height);
       const trigger=box(control),startY=window.scrollY;
@@ -479,7 +479,9 @@
         const edge=box(document.querySelector('.site-head')).bottom+18;
         const above=box(anchor).top-edge;
         const extra=trigger.bottom+distance+24-innerHeight;
-        shift=open?Math.max(0,extra<=above?extra:trigger.top+Math.min(210,innerHeight*.36)-innerHeight):
+        const firstEntry=trigger.top+Math.min(210,innerHeight*.36)-innerHeight;
+        const reveal=extra<=above?extra:(fit?above:firstEntry);
+        shift=open?Math.max(0,reveal):
           Math.max(-distance,Math.min(0,above));
       }
       if(!duration){
@@ -538,69 +540,57 @@
     for(const event of ['hashchange','pagehide','beforeprint','resize'])window.addEventListener(event,settle);
     document.addEventListener('site-language',settle);
     reduced.addEventListener?.('change',settle);
-    // Keep the map and country data off the critical path. The portable
-    // edition already contains the renderer and never loads a remote file.
+    // The only public analytics view is a country map. Load it on expansion
+    // and remove it on collapse. The offline edition only offers the link.
     const visitors=$('visitor-atlas'),visitorPanel=$('visitor-panel');
     if(visitors&&visitorPanel){
-      let mapLoading=false;
+      const map=$('visitor-map'),source=$('visitor-source');
       const isOpen=()=>visitors.getAttribute('aria-expanded')==='true';
       const linked=()=>['#visitor-atlas','#visitor-preview'].includes(location.hash);
       function positionMap(){
         if(isOpen()&&linked()&&!root.hasAttribute('data-atlas-open')){
-          visitors.closest('footer').scrollIntoView({block:'end'});
+          visitors.scrollIntoView({block:'start'});
         }
       }
-      function loadMap(){
-        if(mapLoading||visitorPanel.dataset.ready)return;
-        const wait=visitorPanel.querySelector('.visitor-wait');
-        wait.textContent=tr('Loading map…','正在加载地图…');
-        if(portable){mountVisitorAtlas(visitorPanel);return}
-        mapLoading=true;
-        const script=document.createElement('script');
-        script.src='visitors.js';
-        script.onload=()=>{
-          mapLoading=false;
-          const visible=box(visitors).top>=0&&box(visitors).top<innerHeight;
-          mountVisitorAtlas(visitorPanel);
-          if(visible&&isOpen()&&!folds.has(visitors))visitorPanel.scrollIntoView({block:'nearest'});
-        };
-        script.onerror=()=>{
-          mapLoading=false;
-          script.remove();
-          const retry=document.createElement('button');
-          retry.type='button';
-          retry.dataset.zh='地图加载失败，点击重试';
-          retry.dataset.en='Couldn’t load the map. Retry';
-          retry.textContent=tr(retry.dataset.en,retry.dataset.zh);
-          retry.onclick=loadMap;
-          wait.removeAttribute('data-zh');
-          wait.replaceChildren(retry);
-        };
-        document.head.append(script);
+      function showMap(open){
+        visitorPanel.hidden=!open;
+        if(!map||!source||portable||onDisk)return;
+        const frame=map.querySelector('iframe');
+        if(!open){
+          frame?.remove();
+          map.hidden=true;
+          map.classList.remove('ready');
+          return;
+        }
+        if(frame)return;
+        map.hidden=false;
+        const embed=document.createElement('iframe');
+        embed.title=$('visitor-caption').textContent;
+        embed.referrerPolicy='no-referrer';
+        embed.setAttribute('sandbox','allow-scripts allow-same-origin');
+        embed.setAttribute('credentialless','');
+        embed.loading='lazy';
+        embed.onload=()=>{if(embed.isConnected)map.classList.add('ready')};
+        embed.src=source.href;
+        map.append(embed);
       }
+      document.addEventListener('site-language',()=>{
+        const frame=map?.querySelector('iframe');
+        if(frame)frame.title=$('visitor-caption').textContent;
+      });
       function toggleVisitors(open,direct=false){
         visitors.setAttribute('aria-expanded',String(open));
-        if(open)loadMap();
-        const apply=()=>{
-          visitorPanel.hidden=!open;
-          if(!open&&visitorPanel.hasAttribute('data-preview')){
-            visitorPanel.removeAttribute('data-preview');
-            visitorPanel.dispatchEvent(new Event('visitor-view'));
-          }
-        };
         if(direct){
           settle();
-          apply();
+          showMap(open);
           requestAnimationFrame(positionMap);
         }else{
-          unfold(visitors,[visitorPanel],open,apply,{anchor:visitors,items:[visitorPanel.firstElementChild]});
+          unfold(visitors,[visitorPanel],open,()=>showMap(open),
+            {anchor:visitors,items:[visitorPanel.firstElementChild],fit:true});
         }
       }
       function visitLink(){
-        if(!linked())return;
-        visitorPanel.toggleAttribute('data-preview',location.hash==='#visitor-preview');
-        visitorPanel.dispatchEvent(new Event('visitor-view'));
-        toggleVisitors(true,true);
+        if(linked())toggleVisitors(true,true);
       }
       visitors.hidden=false;
       visitors.onclick=()=>{
@@ -1337,8 +1327,8 @@
   });
 })();
 
-// The public Umami website ID only enables writes. No API credentials or
-// share links belong in the site. The private report is never read here.
+// The tracker uses only the public site ID. The account dashboard and its
+// credentials stay separate from the single shared map in the footer.
 (() => {
   const websiteId='726dfb38-a65a-4056-9b4a-afdbc9d9b377';
   if(!websiteId||location.origin!=='https://sjy1203.github.io'||typeof EMBEDDED!=='undefined'||

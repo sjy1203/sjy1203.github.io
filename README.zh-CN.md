@@ -11,10 +11,10 @@
 - [ITT](https://sjy1203.github.io/itt/?lang=zh) — 哪些词元值得再想一次？
 - [ERNIE 5.0](https://sjy1203.github.io/ernie5/?lang=zh) — 一个模型如何适应不同的算力预算？
 
-[访客图谱预览](https://sjy1203.github.io/?lang=zh#visitor-preview)使用示例数据，真实的 [Umami](https://umami.is/privacy-faq) 统计仅站主可见。
+[访客图谱](https://sjy1203.github.io/?lang=zh#visitor-atlas)仅展示按国家或地区汇总的访客数，完整的 [Umami](https://umami.is/privacy-faq) 后台仅站主可见。
 
 ## 本地预览
 
 运行 `python3 -m http.server 8000 --bind 127.0.0.1`，然后打开[本地主页](http://127.0.0.1:8000/)。更新[论文索引](atlas/papers.json)后，运行 `python3 package.py ../dist` 重新生成网站和离线版。
 
-页面设计参考 [Sebastian Raschka](https://sebastianraschka.com/) 和 [Tim Xu](https://timxsy.com/) 的个人主页。地图数据来自 [Natural Earth](https://www.naturalearthdata.com/)。[字体许可](FONT-LICENSES.txt)。
+页面设计参考 [Sebastian Raschka](https://sebastianraschka.com/) 和 [Tim Xu](https://timxsy.com/) 的个人主页。[字体许可](FONT-LICENSES.txt)。

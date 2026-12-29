@@ -166,11 +166,17 @@ def main():
         parser.error('Use a separate output directory outside the site.')
     out.mkdir(parents=True,exist_ok=True)
     homepage=read('index.html')
+    # Only the single public country map belongs in the release.
+    board=re.findall(r'id="visitor-source" href="([^"]+)"',homepage)
+    if len(board)!=1 or not re.fullmatch(r'https://cloud[.]umami[.]is/share/[a-zA-Z0-9_-]+',board[0]):
+        raise ValueError('Expected one public Umami board URL.')
+    if 'cloud.umami.is/analytics/' in homepage+read('app.js'):
+        raise ValueError('A private dashboard URL cannot be published.')
     # Check for an address embedded in the published markup, scripts or artwork.
     def check_contacts(name):
         if re.search(r'(?i)mailto[:]|[\w.+-]+@[\w.-]+\.[a-z]{2,}',read(name)):
             raise ValueError(f'Unexpected contact address in {name}')
-    for name in ('index.html','media.js','app.js','visitors.js','style.css','FONT-LICENSES.txt','README.md','README.zh-CN.md','compare.html'):
+    for name in ('index.html','media.js','app.js','style.css','FONT-LICENSES.txt','README.md','README.zh-CN.md','compare.html'):
         if (root/name).is_file():
             check_contacts(name)
     person=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',homepage,re.S)[1])
@@ -217,7 +223,7 @@ def main():
             css+='\n'+read('atlas/atlas.css')
             code+=read('atlas/search.js')+'\n'
         code+=read('app.js')+'\n'
-        if src=='index.html':code+=read('atlas/atlas.js')+'\n'+read('visitors.js')+'\n'
+        if src=='index.html':code+=read('atlas/atlas.js')+'\n'
         code+='</script>'
         page=page.replace('<link rel="stylesheet" href="style.css">','<style>\n'+css+'\n</style>')
         page=re.sub(r'<script defer src="(?:app|media)\.js"></script>','',page)
@@ -231,7 +237,7 @@ def main():
     # The local comparison page is kept outside the deployment archive.
     if (root/'compare.html').exists():
         standalone('compare.html','Headline-Options.html')
-    names=['.nojekyll','index.html','style.css','app.js','media.js','visitors.js','FONT-LICENSES.txt',
+    names=['.nojekyll','index.html','style.css','app.js','media.js','FONT-LICENSES.txt',
            'README.md','README.zh-CN.md','package.py',*pages,*sorted(files|media)]
     # Resolve dependencies from each page. Absolute site paths break under
     # a GitHub Pages repository prefix, as do home-relative paths inside a subpage.
