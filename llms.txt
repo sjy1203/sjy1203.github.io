@@ -1,0 +1,24 @@
+# Junyuan Shang (尚骏远)
+
+> Staff Algorithm Engineer on the ERNIE team at Baidu. I design efficient large language model architectures and work on long contexts, multimodal models, pretraining and post-training.
+
+## Research
+
+- [Homepage](https://sjy1203.github.io/) — Biography, selected work, updates and honors in English and Chinese.
+- [Research Atlas](https://sjy1203.github.io/atlas/) — 38 papers, from medical AI and graph learning to LLM architectures.
+- [Publication data](https://sjy1203.github.io/atlas/papers.json) — Original sources, titles, years, venues and bilingual summaries.
+
+## Selected work
+
+- [GDHC (2026)](https://sjy1203.github.io/gdhc/) — Each layer learns how much of the previous state to keep, independently of how it mixes residual streams. [arXiv](https://arxiv.org/abs/2612.29156)
+- [MoUE (2026)](https://sjy1203.github.io/moue/) — Experts can serve multiple layers, giving each layer a wider pool to choose from. [arXiv](https://arxiv.org/abs/2603.04971)
+- [ITT (2025)](https://sjy1203.github.io/itt/) — Harder tokens can revisit the same Transformer layer, spending extra computation where it helps. [ACL](https://aclanthology.org/2025.acl-long.1369/)
+- [ERNIE 5.0 Technical Report (2026)](https://sjy1203.github.io/ernie5/) — One training run produces a family of model sizes for text, images, audio and video. [Technical report](https://arxiv.org/abs/2602.04705)
+
+## Profiles
+
+- [Google Scholar](https://scholar.google.com/citations?user=hU5tOV4AAAAJ&hl=en)
+- [GitHub](https://github.com/sjy1203)
+- [Hugging Face](https://huggingface.co/sjy1203)
+- [X](https://x.com/junyuan_shang)
+- [RedNote](https://www.xiaohongshu.com/user/profile/60b51e7c00000000010089f6)

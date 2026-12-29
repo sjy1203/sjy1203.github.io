@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en" data-work-first>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Junyuan Shang</title>
+  <link rel="canonical" href="https://sjy1203.github.io/">
+  <link rel="alternate" type="text/plain" title="Research overview" href="llms.txt">
+  <meta name="description" content="Junyuan Shang · I architect LLMs. I train ERNIE.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Junyuan Shang">
+  <meta property="og:description" content="I architect LLMs. I train ERNIE.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Junyuan Shang",
+      "url": "https://sjy1203.github.io/",
+      "alternateName": "尚骏远",
+      "description": "I architect LLMs.",
+      "jobTitle": "Staff Algorithm Engineer",
+      "alumniOf": [
+        {"@type": "CollegeOrUniversity", "name": "Peking University"},
+        {"@type": "CollegeOrUniversity", "name": "Huazhong University of Science and Technology"}
+      ],
+      "worksFor": {"@type": "Organization", "name": "Baidu"},
+      "sameAs": [
+        "https://scholar.google.com/citations?user=hU5tOV4AAAAJ&hl=en",
+        "https://github.com/sjy1203",
+        "https://huggingface.co/sjy1203",
+        "https://x.com/junyuan_shang",
+        "https://www.xiaohongshu.com/user/profile/60b51e7c00000000010089f6"
+      ]
+    }
+  </script>
+  <noscript><style>#earlier{display:block!important}#past{display:none}</style></noscript>
+  <link rel="icon" type="image/svg+xml" href="assets/monogram.svg">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      const root = document.documentElement;
+      if (localStorage.getItem('js-home-theme') === 'dark') root.dataset.theme = 'dark';
+      if (localStorage.getItem('js-home-language') === 'zh') root.lang = 'zh-CN';
+    } catch {}
+  </script>
+  <script defer src="media.js"></script>
+  <script defer src="atlas/search.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main" data-zh="跳到正文">Skip to main content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <div class="mast">
+        <div class="signature">
+          <button type="button" id="trot" disabled aria-label="Let the pony run around my portrait" data-label-zh="让小马绕头像跑一圈"><svg class="hug" viewBox="-2 -1 124 124" width="36" height="36" focusable="false" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4.6" stroke-linejoin="round" d="M47.605 12.921Q48.298 13.068 48.97 13.256Q54.685 14.856 58.41 19.183Q60.581 17.838 63.831 17.593Q72.275 16.958 75.03 23.819L78.106 23.198Q78.803 20.296 80.608 18.527Q83.035 16.149 87.464 15.816Q98.932 14.954 99.907 27.918L100.123 30.787L104.97 30.631Q108.517 30.463 110.216 32.153Q111.644 33.574 111.767 36.308L112.073 52.484L113.839 61.452L113.162 66.964L115.247 85.008L116.133 104.053Q116.342 111.682 108.532 111.905L83.85 112.851L69.452 115.025L44.046 116.025Q36.598 116.221 35.886 109.176L33.665 89.322L33.754 78.395L31.755 61.095Q23.272 70.061 9.791 66.095Q9.571 66.03 9.363 65.931Q1.691 62.281 0.978 54.91Q0.386 48.787 4.884 42.033L12.206 30.264Q12.067 30.13 11.955 29.972Q11.844 29.815 11.764 29.639Q11.684 29.463 11.638 29.276Q11.592 29.088 11.582 28.895Q11.565 28.569 11.65 28.254Q12.361 25.628 13.751 23.566Q8.478 18.095 8.775 10.049Q8.779 9.94 8.793 9.832Q8.808 9.725 8.832 9.619Q8.857 9.513 8.892 9.41Q8.927 9.307 8.972 9.208Q9.016 9.108 9.07 9.014Q9.125 8.919 9.187 8.831Q9.25 8.742 9.322 8.66Q9.393 8.577 9.472 8.502Q9.55 8.427 9.636 8.36Q9.722 8.293 9.813 8.235Q9.905 8.176 10.002 8.127Q10.099 8.078 10.2 8.038Q10.301 7.998 10.406 7.968Q10.511 7.938 10.618 7.919Q10.725 7.899 10.833 7.89Q10.942 7.881 11.05 7.882Q21.964 8.014 27.757 15.31Q29.215 14.778 30.623 14.342Q33.939 5.282 43.314 2.175Q43.585 2.085 43.869 2.05Q44.152 2.015 44.437 2.035Q44.722 2.056 44.997 2.132Q45.272 2.208 45.528 2.336Q45.783 2.464 46.008 2.64Q46.234 2.815 46.42 3.031Q46.607 3.247 46.748 3.496Q46.889 3.744 46.979 4.015Q47.032 4.176 47.066 4.341Q48.018 8.945 47.605 12.921Z" fill-rule="evenodd" class="horse-rim" />
+
+  <g transform="rotate(-4.3 60 60)">
+    <g class="horse-mane"><path d="M31 15C48 10 59 14.4 63 26.2L58 25Q65 29 69 28L85 26Q98 30 103 40L52 47L39 43Z" fill="#182534" stroke="#182534" stroke-width="3.7" />
+
+<path d="M21 21.4Q13.9 15.5 14.9 6.6Q25.2 7.5 29.8 15" fill="#FFFFFF" stroke="#182534" stroke-width="4.5" />
+</g>
+    <g class="horse-stamp"><g transform="translate(29 31) scale(0.726 0.726)">
+<g transform="translate(0 0) scale(2.5 2.5)">
+<path fill="#B12E26" d="M5 1.8 18 1.5 25 2 36 1.4 43 1.7Q46.6 1.8 46.5 5.1L46 14 46.6 19 46 22 46.4 32 46.1 42.5Q45.9 46.7 41.6 46.5L28 46 20 46.6 6 46.1Q1.9 45.9 1.8 42L1.4 31 1.9 25 1.5 15 1.9 6Q2 2.2 5 1.8Z" />
+</g>
+<path d="M60 22V49M22 23Q24 31 35.9 33.2M98 23Q95 31 84 33.2M20 101V48H100V94Q100 101 93 101H88" fill="none" stroke="#FFFFFF" stroke-width="11.7" />
+<path d="M40 66.4H79V89.6H40Z" fill="none" stroke="#FFFFFF" stroke-width="11.7" />
+</g>
+</g>
+    <g class="horse-nose"><path d="M43.5 36.1Q39.1 44.9 32.6 53.8Q24 64.7 10.5 59.6C2.1 54.8 3.3 46.6 8.7 39.7L19.6 24.8Q24.2 17.8 36 15.4Q39.2 6.2 48.4 3.9Q49.5 12.4 45.8 18Q54.4 22.6 53 34.7L43.5 36.1Z" fill="#FFFFFF" />
+
+<path d="M43.5 36.1Q39.2 44.9 32.6 53.8Q24 64.7 10.5 59.6C2.1 54.8 3.3 46.6 8.7 39.7L19.6 24.8Q24.2 17.8 36 15.4Q39.2 6.2 48.4 3.9Q49.5 12.4 45.8 18Q54.4 22.6 53 34.7" fill="none" stroke="#182534" stroke-width="5.8" />
+
+<path d="M35.4 16.1Q29 25.7 16.1 25.4Q19.7 15.2 35.4 16.1Z" fill="#182534" stroke="#182534" stroke-width="4.1" />
+
+<circle cx="28.4" cy="33.2" r="4.7" fill="#182534" class="horse-eye" />
+
+<circle cx="12.7" cy="46.4" r="2.4" fill="#182534" />
+</g>
+    <g class="horse-hooves"><g transform="translate(59 20.7) scale(1 1)">
+<path d="M0 10Q0 0 8 0Q16.8 0 16.8 10.3V13.6Q16.8 19 11 19H5Q0 19 0 14Z" fill="#FFFFFF" stroke="#182534" stroke-width="5.4" />
+<path d="M2.1 12.5Q8.3 10.7 14.6 12.5L14.4 15.3Q14.3 17 9.6 16.9H4.4Q2.2 16.9 2.2 15Z" fill="#DCE4E8" />
+</g>
+
+<g transform="translate(82.7 20.7) scale(1 1)">
+<path d="M0 10Q0 0 8 0Q16.8 0 16.8 10.3V13.6Q16.8 19 11 19H5Q0 19 0 14Z" fill="#FFFFFF" stroke="#182534" stroke-width="5.4" />
+<path d="M2.1 12.5Q8.3 10.7 14.6 12.5L14.4 15.3Q14.3 17 9.6 16.9H4.4Q2.2 16.9 2.2 15Z" fill="#DCE4E8" />
+</g>
+</g>
+  </g>
+</svg></button>
+          <a class="name" href="#top"><span class="en" lang="en">Junyuan <b>Shang</b></span><span class="zh" lang="zh-CN"><b>尚</b>骏远</span></a>
+        </div>
+        <nav class="social" aria-label="Profiles" data-label-zh="社交主页">
+          <a href="https://x.com/junyuan_shang" aria-label="X (Twitter)" title="X (Twitter)"><i data-icon="x"></i></a>
+          <a href="https://www.xiaohongshu.com/user/profile/60b51e7c00000000010089f6" class="red-profile" aria-label="RedNote" data-label-zh="小红书" title="RedNote"><span class="red-mark" aria-hidden="true"><span data-zh="小红书">RedNote</span></span></a>
+        </nav>
+        <div class="prefs">
+          <button id="theme" class="icon-btn" aria-label="Use dark theme"><i data-icon="moon"></i></button>
+          <button id="search" class="icon-btn" aria-label="Search this site" aria-keyshortcuts="/" title="Search (/)"><i data-icon="search"></i></button>
+          <button id="language" lang="zh-CN">中文</button>
+        </div>
+      </div>
+      <nav class="navigation" aria-label="Primary" data-label-zh="主要导航">
+        <a href="#top" aria-current="page" data-zh="首页">Home</a>
+        <a href="#research" data-zh="研究">Research</a>
+        <a href="#updates" data-zh="动态">Updates</a>
+        <a href="#notes" data-zh="观点">Writing</a>
+        <a href="#projects" data-zh="开源">Open Source</a>
+        <a href="#contact" data-zh="联系">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <noscript><p>Research and profile links work without JavaScript. Enable it to view media, switch languages or search.</p></noscript>
+    <div id="home">
+      <section id="about" class="intro" aria-labelledby="hello">
+        <div class="hello-copy">
+          <h1 id="hello" class="line"><span class="sr-only" data-zh="尚骏远。">Junyuan Shang. </span><span id="tagline"><span class="en" lang="en">I <em>architect</em> LLMs<span class="stop">.</span></span><span class="zh" lang="zh-CN">我做大模型<em>架构</em><span class="stop">。</span></span></span></h1>
+        </div>
+        <div class="bio">
+          <div class="en" lang="en">
+            <p>I <a class="correction" href="https://x.com/elonmusk/status/2133966959637397889" aria-label="pre, crossed out. Read Elon Musk’s reply on X" title="I just got fine-tuned by Elon 😂"><del>pre</del></a>train <a href="https://arxiv.org/abs/2602.04705">ERNIE</a>.</p>
+          </div>
+          <div class="zh" lang="zh-CN">
+            <p>我在<a class="correction" href="https://x.com/elonmusk/status/2133966959637397889" aria-label="划掉的「预」，查看马斯克在 X 上的回复" title="我刚被马斯克微调了 😂"><del>预</del></a>训练<a href="https://arxiv.org/abs/2602.04705">文心大模型</a>。</p>
+          </div>
+        </div>
+        <details id="long-bio">
+          <summary><span class="more-bio" data-zh="详细介绍">More about me</span><span class="less-bio" data-zh="收起介绍">Show less</span><i data-icon="down"></i></summary>
+          <div class="bio-copy">
+            <div class="en" lang="en">
+              <p>I design efficient LLM architectures. <a href="#ernie-doc">ERNIE-Doc</a> and <a href="#nacl">NACL</a> tackle long contexts. <a href="#dha" title="Decoupled-Head Attention">DHA</a>, <a href="#mohd" title="Mixture of Hidden-Dimensions Transformer">MoHD</a> and <a href="#itt" title="Inner Thinking Transformer">ITT</a> explore how models use attention heads, width and depth. I also build multimodal models and optimize pretraining and <span class="keep">post-training.</span></p>
+              <p>Since joining Baidu’s ERNIE team in 2020, I’ve cooked up <span class="ernie-series">ERNIE <a href="https://arxiv.org/abs/2107.02137" aria-label="ERNIE 3.0, released in 2021" title="ERNIE 3.0, released in 2021 · Paper">3.0</a><span aria-hidden="true"> / </span><a href="https://ir.baidu.com/news-releases/news-release-details/baidu-announces-second-quarter-2023-results/" aria-label="ERNIE 3.5, released in 2023" title="ERNIE 3.5, released in 2023 · Baidu announcement">3.5</a><span aria-hidden="true"> / </span><a href="https://www.prnewswire.com/news-releases/baidu-launches-ernie-4-0-foundation-model-leading-a-new-wave-of-ai-native-applications-301958681.html" aria-label="ERNIE 4.0, released in 2023" title="ERNIE 4.0, released in 2023 · Announcement">4.0</a><span aria-hidden="true"> / </span><a href="#ernie5" aria-label="ERNIE 5.0, released in 2025" title="ERNIE 5.0, released in 2025 · Technical report (2026)">5.0</a><span aria-hidden="true"> / </span><a href="https://ernie.baidu.com/release/ernie-5-5-flash-preview/" aria-label="ERNIE 5.5, released in 2026" title="ERNIE 5.5, released in 2026 · Flash Preview">5.5</a>.</span> We won <a class="highlight" href="#honors">Baidu’s Highest Award</a> for <span class="keep">ERNIE 3.0</span> in 2022 and again for <span class="keep">ERNIE Bot</span> in 2024.</p>
+              <p>I’ve published at ACL, NeurIPS, ICML, AAAI and IJCAI. My work has received <a class="highlight" href="https://scholar.google.com/citations?user=hU5tOV4AAAAJ&amp;hl=en">over 3,500 citations</a>.</p>
+              <p class="coda">In <strong>2027</strong>, I’d love to ship <a href="#gdhc">GDHC</a> and <a href="#moue">MoUE</a> in an ERNIE series model and share more LLM insights on <a href="https://x.com/junyuan_shang">X</a> and <a href="https://www.xiaohongshu.com/user/profile/60b51e7c00000000010089f6">RedNote</a>. I also hope to stabilize training for a <span class="keep">10T+ model</span> and, with any luck, my sleep schedule.</p>
+            </div>
+            <div class="zh" lang="zh-CN">
+              <p>我研究高效大模型架构。<a href="#ernie-doc">ERNIE-Doc</a> 和 <a href="#nacl">NACL</a> 关注长上下文，<a href="#dha" title="Decoupled-Head Attention">DHA</a>、<a href="#mohd" title="Mixture of Hidden-Dimensions Transformer">MoHD</a> 和 <a href="#itt" title="Inner Thinking Transformer">ITT</a> 分别从注意力头、宽度和深度入手。我也做多模态大模型，研究如何提高预训练和后训练的效率。</p>
+              <p><span class="keep">2020 年</span>，我加入百度文心团队。<span class="ernie-series">ERNIE <a href="https://arxiv.org/abs/2107.02137" aria-label="ERNIE 3.0，2021 年发布" title="ERNIE 3.0，2021 年发布 · 论文">3.0</a><span aria-hidden="true"> / </span><a href="https://ir.baidu.com/news-releases/news-release-details/baidu-announces-second-quarter-2023-results/" aria-label="ERNIE 3.5，2023 年发布" title="ERNIE 3.5，2023 年发布 · 百度发布公告">3.5</a><span aria-hidden="true"> / </span><a href="https://www.prnewswire.com/news-releases/baidu-launches-ernie-4-0-foundation-model-leading-a-new-wave-of-ai-native-applications-301958681.html" aria-label="ERNIE 4.0，2023 年发布" title="ERNIE 4.0，2023 年发布 · 发布公告">4.0</a><span aria-hidden="true"> / </span><a href="#ernie5" aria-label="ERNIE 5.0，2025 年发布" title="ERNIE 5.0，2025 年发布 · 技术报告（2026 年）">5.0</a><span aria-hidden="true"> / </span><a href="https://ernie.baidu.com/release/ernie-5-5-flash-preview/" aria-label="ERNIE 5.5，2026 年发布" title="ERNIE 5.5，2026 年发布 · Flash Preview">5.5</a>，</span><span class="keep">这五版我都在「后厨」。</span>我们两次获得<a class="highlight" href="#honors">百度最高奖</a>，<span class="keep">2022 年</span>凭 <span class="keep">ERNIE 3.0</span>，<span class="keep">2024 年</span>凭<span class="keep">文心一言。</span></p>
+              <p>我的论文发表于 ACL、NeurIPS、ICML、AAAI 和 IJCAI <span class="keep">等会议，</span><a class="highlight" href="https://scholar.google.com/citations?user=hU5tOV4AAAAJ&amp;hl=en">累计被引超过 3,500 次</a>。</p>
+              <p class="coda"><strong>2027 年</strong>，我想让 <a href="#gdhc">GDHC</a> 和 <a href="#moue">MoUE</a> 随文心系列模型上线，多在 <a href="https://x.com/junyuan_shang">X</a> 和<a href="https://www.xiaohongshu.com/user/profile/60b51e7c00000000010089f6">小红书</a>聊聊做大模型的心得。还想把 <span class="keep">10T+ 模型</span>训稳，<span class="keep">顺便把自己的作息也训稳。</span></p>
+            </div>
+          </div>
+        </details>
+        <div class="portrait-column">
+          <figure class="profile-photo">
+            <button type="button" class="portrait-frame" aria-label="Junyuan Shang. Send the pony around my photo" data-label-zh="尚骏远的头像，点一下让小马跑一圈" disabled>
+              <img class="portrait" width="400" height="400" alt="Junyuan Shang" src="assets/junyuan-shang.jpg" fetchpriority="high">
+              <svg class="orbit" viewBox="0 0 220 220" overflow="visible" focusable="false" aria-hidden="true">
+                <path class="route" d="M194 227 H26 Q-7 227 -7 194 V26 Q-7 -7 26 -7 H194 Q227 -7 227 26 V194 Q227 227 194 227 Z"/>
+                <path class="thread" d="M194 227 H26 Q-7 227 -7 194 V26 Q-7 -7 26 -7 H194 Q227 -7 227 26 V194 Q227 227 194 227 Z" stroke-dasharray="66 860"/>
+                <circle class="droplet" r="3.9"/>
+                <g class="pony-heart"><path d="M0 8C-12 0-11-7-5-7Q-2-7 0-4Q3-8 6-7C11-6 12 0 0 8Z"/></g>
+                <g class="pony" transform="translate(194 227) scale(.59)">
+                  <g transform="translate(-42 -32)" fill="#fff" stroke="#182534" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
+                    <g class="tail">
+                        <path d="M61 29C66 21 74 24 76 30C77.7 35 76.5 38 81 40C76.7 43.4 70.3 40.2 69.5 35.6C68.6 31 67.5 29.8 63.7 33Z" fill="#182534"/>
+                      </g>
+                      <g class="limbs">
+                        <g class="far hind">
+                          <path fill="#dce4e8" d="M52 37Q47 45 48.2 54Q48.9 58.7 45.6 58.7H42.9Q40.6 58.7 41.8 55.3L42.6 41Z"/>
+                        </g>
+                        <g class="far fore">
+                          <path fill="#dce4e8" d="M37.7 39L38.7 55.6Q39 59.3 35.6 59.3H33.3Q31.6 59.2 31.9 56L31.1 39Z"/>
+                        </g>
+                        <g class="near hind">
+                          <path d="M63.8 37Q61.7 44.3 64.7 54.9Q65.8 59 62.3 59H59.1Q57.2 59.1 56.3 55L52.8 42.7Z"/>
+                        </g>
+                        <g class="near fore">
+                          <path d="M33.2 39.4Q30.2 43.7 27.5 55.8Q26.8 59.2 23.8 59.2H21.6Q18.9 59.1 20.2 55L23.5 39Z"/>
+                        </g>
+                      </g>
+                      <path d="M22.9 41Q17.9 31.1 22.1 24.6L24 14Q33.2 13.1 38.1 24.2C44.4 26.8 52.6 22.7 58.4 24.1C66 25.8 68.5 34.1 63.4 40L61.2 42Q58.1 45.4 51.8 44.7Q43 48.2 31 44.6Q25 45.7 22.9 41Z" stroke="none"/>
+                      <path d="M22.9 42C18 33 19.1 23.9 23.4 15Q33 14 38.1 24.2C44.4 26.8 52.6 22.7 58.4 24.1C66 25.8 68.5 34.1 63.3 41.4M31 44.4Q41.5 48 53.5 44.5M54 34Q50.3 39 53.8 44.8" fill="none"/>
+                      <path d="M37.4 25.2Q43.7 26.8 52.6 24.9V32.2Q47 38.7 38.2 33Z" fill="#ba352b" stroke="#ba352b" stroke-width="1.4"/>
+                      <g class="head">
+                        <path d="M27.2 11.1C36.4 7 40.1 14.1 40.2 17.7L36.7 17.5Q41 21 41 25H32.8L28.6 15Z" fill="#182534"/>
+                        <path d="M17.7 13.4Q11.8 11.2 12.4 5.8Q18.7 5.7 22 11"/>
+                        <path d="M23.5 27.3C19.7 30.4 17.9 37.5 10 36.6C3.8 36 1.7 30.3 6.5 24.7L12.7 15.6Q15.2 12.1 21.5 11Q23.3 5.8 29 4Q30.2 8.7 27.8 12Q33 16.5 32.5 23.7" fill="#fff"/>
+                        <path d="M19.8 12.3Q17.2 17.2 10.4 16.9Q12.2 11 19.8 12.3Z" fill="#182534"/>
+                        <circle class="eye" cx="17.2" cy="21.6" r="2.05" stroke="none" fill="#182534"/>
+                        <circle cx="8.4" cy="29.8" r="1.35" stroke="none" fill="#182534"/>
+                      </g>
+                  </g>
+                </g>
+              </svg>
+            </button>
+            <figcaption class="motto"><span lang="zh-CN">大道至简</span> <span lang="en">Simplicity runs deep.</span></figcaption>
+          </figure>
+          <div class="affiliations">
+            <ul class="alma en" lang="en" role="list" aria-label="Experience and education">
+              <li>
+                <svg class="baidu-mark" width="32" height="32" viewBox="202 101 133 133" aria-hidden="true" focusable="false"><image href="assets/baidu.png" width="540" height="258"/></svg>
+                <span class="institution">Baidu</span>
+                <span class="field">Staff Algorithm Engineer</span>
+                <span class="degree"><time datetime="2020">2020</time>–Present</span>
+              </li>
+              <li>
+                <img src="assets/schools/pku.png" width="360" height="360" alt="" loading="lazy">
+                <span class="institution">Peking University</span>
+                <span class="field">Intelligence Science and Technology</span>
+                <span class="degree">M.S. · <time datetime="2017">2017</time>–<time datetime="2020">2020</time></span>
+              </li>
+              <li>
+                <img src="assets/schools/hust.png" width="2000" height="1519" alt="" loading="lazy">
+                <span class="institution">Huazhong University of Science and Technology</span>
+                <span class="field">Computer Science and Technology</span>
+                <span class="degree">B.S. · <time datetime="2013">2013</time>–<time datetime="2017">2017</time></span>
+              </li>
+            </ul>
+            <ul class="alma zh" lang="zh-CN" role="list" aria-label="工作与教育经历">
+              <li>
+                <svg class="baidu-mark" width="32" height="32" viewBox="202 101 133 133" aria-hidden="true" focusable="false"><image href="assets/baidu.png" width="540" height="258"/></svg>
+                <span class="institution">百度</span>
+                <span class="field">资深算法工程师</span>
+                <span class="degree"><time datetime="2020">2020</time>–至今</span>
+              </li>
+              <li>
+                <img src="assets/schools/pku.png" width="360" height="360" alt="" loading="lazy">
+                <span class="institution">北京大学</span>
+                <span class="field">智能科学与技术</span>
+                <span class="degree">硕士 · <time datetime="2017">2017</time>–<time datetime="2020">2020</time></span>
+              </li>
+              <li>
+                <img src="assets/schools/hust.png" width="2000" height="1519" alt="" loading="lazy">
+                <span class="institution">华中科技大学</span>
+                <span class="field">计算机科学与技术</span>
+                <span class="degree">学士 · <time datetime="2013">2013</time>–<time datetime="2017">2017</time></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <nav class="shortcuts" aria-label="Quick links" data-label-zh="学术与开源主页">
+          <a href="https://scholar.google.com/citations?user=hU5tOV4AAAAJ&amp;hl=en"><i data-icon="grad"></i><span data-zh="谷歌学术">Google Scholar</span></a>
+          <a href="https://github.com/sjy1203"><i data-icon="github"></i>GitHub</a>
+          <a href="https://huggingface.co/sjy1203"><i data-icon="layers"></i>Hugging Face</a>
+        </nav>
+      </section>
+      <!-- INTRO_COMPARISON -->
+      <div class="columns">
+        <section id="research" aria-labelledby="work-title">
+          <div class="work-heading">
+            <h2 id="work-title" class="rule" data-zh="代表作">Selected Work</h2>
+          </div>
+          <article class="work featured" id="gdhc" data-index="Gated Delta Hyper-Connections: Separating Residual Mixing from State Retention" data-keywords="GDHC HC hyperconnections 残差流 门控 超连接 信号保留 Junyuan Shang, Zhuangfei Hu, Yehan Yang, Yinqi Yang, Shuohuan Wang, Dianhai Yu, Yongqi Zhang ICLR 2027 2612.29156">
+            <div class="paper-info">
+              <p class="credit" data-short="GDHC"><span>ICLR 2027</span><span class="topic" data-zh="保留">Retention</span></p>
+              <h3><a href="https://arxiv.org/abs/2612.29156" title="Gated Delta Hyper-Connections: Separating Residual Mixing from State Retention">Gated Delta Hyper-Connections</a></h3>
+              <p class="summary-text" data-zh="每一层都学习保留什么、遗忘什么。">Each layer learns what to keep and what to forget.</p>
+            </div>
+            <a class="margin-figure" href="gdhc/" aria-haspopup="dialog" aria-controls="figure-viewer"
+              aria-label="Walk through the GDHC diagram in three steps" data-label-zh="分步查看 GDHC 原理图">
+              <svg class="plot residual" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 122" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><g data-phase="1"><path d="M12 29H77"/><path class="soft-path" d="M15 29C42 29 38 50 61 50"/><circle class="node" cx="12" cy="29" r="3.4"/><circle class="solid" cx="61" cy="29" r="2.25"/><path d="M12 50H77"/><path class="soft-path" d="M15 50C42 50 38 29 61 29"/><circle class="node" cx="12" cy="50" r="3.4"/><circle class="solid" cx="61" cy="50" r="2.25"/><path d="M12 77H77"/><path class="soft-path" d="M15 77C42 77 38 98 61 98"/><circle class="node" cx="12" cy="77" r="3.4"/><circle class="solid" cx="61" cy="77" r="2.25"/><path class="trace" d="M12 77C42 77 38 98 61 98" pathLength="1" style="--delay:100ms"/><path d="M12 98H77"/><path class="soft-path" d="M15 98C42 98 38 77 61 77"/><circle class="node" cx="12" cy="98" r="3.4"/><circle class="solid" cx="61" cy="98" r="2.25"/><path class="trace" d="M12 98C42 98 38 77 61 77" pathLength="1" style="--delay:0ms"/></g><g data-phase="2"><path d="M63 29H113"/><g><path class="lid" d="M92 20l9 9-9 9-9-9Z"/><path d="M89 26l6 6m-6 0 6-6"/></g><path d="M63 50H113"/><g><path class="lid" d="M92 41l9 9-9 9-9-9Z"/><path d="M89 47l6 6m-6 0 6-6"/></g><path d="M63 77H113"/><path class="trace" d="M61 77H113" pathLength="1" style="--delay:340ms"/><g class="highlight"><path class="lid" d="M92 68l9 9-9 9-9-9Z"/><path d="M89 74l6 6m-6 0 6-6"/></g><path d="M63 98H113"/><path class="trace" d="M61 98H113" pathLength="1" style="--delay:340ms"/><g class="highlight"><path class="lid" d="M92 89l9 9-9 9-9-9Z"/><path d="M89 95l6 6m-6 0 6-6"/></g></g><g data-phase="3"><g class="highlight"><path d="M108 113H113Q120 113 120 106V88Q120 77 131 77H133M120 104Q121 98 128 98H133"/><circle class="solid" cx="108" cy="113" r="2.5"/><path class="trace" d="M108 113H113Q120 113 120 106V88Q120 77 131 77H133M120 104Q121 98 128 98H133" pathLength="1" style="--delay:500ms"/></g><path d="M113 29H173"/><path d="M173 29m-5-3 5 3-5 3"/><g><circle class="lid" cx="140" cy="29" r="7"/><path d="M136 29h8m-4-4v8"/></g><path d="M113 50H173"/><path d="M173 50m-5-3 5 3-5 3"/><g><circle class="lid" cx="140" cy="50" r="7"/><path d="M136 50h8m-4-4v8"/></g><path d="M113 77H173"/><path d="M173 77m-5-3 5 3-5 3"/><path class="trace" d="M113 77H173" pathLength="1" style="--delay:730ms"/><g class="highlight"><circle class="lid" cx="140" cy="77" r="7"/><path d="M136 77h8m-4-4v8"/></g><path d="M113 98H173"/><path d="M173 98m-5-3 5 3-5 3"/><path class="trace" d="M113 98H173" pathLength="1" style="--delay:730ms"/><g class="highlight"><circle class="lid" cx="140" cy="98" r="7"/><path d="M136 98h8m-4-4v8"/></g></g><g data-phase="1" class="cue values"><text x="2" y="31.9">1</text><text x="2" y="52.9">3</text><text x="2" y="79.9">5</text><text x="2" y="100.9">7</text></g><g data-phase="1 2" class="cue values"><rect x="56" y="23" width="10" height="12"/><text x="61" y="31.9">2</text><rect x="56" y="44" width="10" height="12"/><text x="61" y="52.9">2</text><rect x="56" y="71" width="10" height="12"/><text x="61" y="79.9">6</text><rect x="56" y="92" width="10" height="12"/><text x="61" y="100.9">6</text></g><g data-phase="2 3" class="cue values"><rect x="110" y="23" width="10" height="12"/><text x="115" y="31.9">1</text><rect x="110" y="44" width="10" height="12"/><text x="115" y="52.9">1</text><rect x="110" y="71" width="10" height="12"/><text x="115" y="79.9">2</text><rect x="110" y="92" width="10" height="12"/><text x="115" y="100.9">2</text></g><g data-phase="3" class="cue values"><text x="181" y="31.9">1</text><text x="181" y="52.9">1</text><text x="181" y="79.9">4</text><text x="181" y="100.9">4</text></g><g data-phase="3" class="cue values"><text x="140" y="115">+2</text></g></svg>
+              <span class="figure-key" aria-hidden="true"><span data-zh="图 01">Fig. 01</span><span class="figure-action" data-zh="分步图解">How it works</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M8.8 3.5 13.3 8l-4.5 4.5"/></svg></span>
+            </a>
+            <div class="work-links">
+                <a href="https://arxiv.org/abs/2612.29156" data-zh="论文">Paper</a>
+                <button class="media-toggle" type="button" hidden aria-expanded="false" aria-controls="gdhc-media"><span data-zh="相关内容">Media</span><i data-icon="down"></i></button>
+                <div class="work-media" id="gdhc-media">
+                  <button type="button" class="preview-link" data-media="gdhc-film"><span data-zh="视频">Video</span><span class="poster" aria-hidden="true"><img class="en" width="480" height="270" loading="lazy" src="assets/gdhc/thumb.jpg" alt=""><img class="zh" loading="lazy" width="360" height="480" src="assets/gdhc/cover-zh.jpg" alt=""><i data-icon="play"></i></span></button>
+                  <button type="button" class="preview-link" data-media="gdhc-cards"><span data-zh="图解">Cards</span><span class="poster" aria-hidden="true"><img class="en" width="480" height="270" loading="lazy" src="assets/gdhc/en-1.svg" alt=""><img class="zh" loading="lazy" width="360" height="480" src="assets/gdhc/zh-1.svg" alt=""><i data-icon="cards"></i></span></button>
+                  <a href="https://x.com/junyuan_shang/status/2133955458734190833" data-zh="X 原帖">X thread</a>
+                  <a href="https://www.xiaohongshu.com/discovery/item/6b2521f7000000001600b1f2?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABhYOoEr1nTa94CuFrQ2ATQCZrHpGfYd9IA7MzT7i-x1Y=&amp;xsec_source=pc_share" data-zh="小红书">RedNote</a>
+                </div>
+              </div>
+          </article>
+          <article class="work featured" id="moue" data-index="Mixture of Universal Experts: Scaling Virtual Width via Depth-Width Transformation" data-keywords="MoUE MoE 通用专家 Yilong Chen, Naibin Gu, Junyuan Shang, Zhenyu Zhang, Yuchen Feng, Jiawei Sheng, Tingwen Liu, Shuohuan Wang, Yu Sun, Hua Wu, Haifeng Wang ICLR 2027 2603.04971">
+            <div class="paper-info">
+              <p class="credit" data-short="MoUE"><span>ICLR 2027</span><span class="topic" data-zh="共享">Sharing</span></p>
+              <h3><a href="https://arxiv.org/abs/2603.04971" title="Mixture of Universal Experts: Scaling Virtual Width via Depth-Width Transformation">Mixture of Universal Experts</a></h3>
+              <p class="summary-text" data-zh="不同层可以调用同一个专家。">Different layers can call the same expert.</p>
+            </div>
+            <a class="margin-figure" href="moue/" aria-haspopup="dialog" aria-controls="figure-viewer"
+              aria-label="Walk through the MoUE diagram in three steps" data-label-zh="分步查看 MoUE 原理图">
+              <svg class="plot experts" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 122" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path class="guide" d="M25 6V115"/><path class="soft-path" d="M25 115m-3-5 3 5 3-5"/><g data-phase="1"><path d="M25 21H148"/><path class="trace private" d="M25 21H148" pathLength="1" style="--delay:165ms"/><path d="M10 21h9"/><g class="prism"><path class="edge" d="M138 15v11l11 5.3 11 -5.3v-11Z"/><path class="spine" d="M149 20.3v11"/><path class="lid" d="M138 15l11 -5.3 11 5.3-11 5.3Z"/></g><g class="highlight"><path d="M25 21H36C64 21 54 61 77 61"/><path class="trace" d="M25 21H36C64 21 54 61 77 61" pathLength="1" style="--delay:0ms"/></g><circle class="lid" cx="25" cy="21" r="4"/></g><g data-phase="2"><path d="M25 61H49C68 61 62 82 82 82H116C130 82 126 74 142 74H148"/><path class="trace private" d="M25 61H49C68 61 62 82 82 82H116C130 82 126 74 142 74H148" pathLength="1" style="--delay:330ms"/><path d="M25 61H49C68 61 62 40 82 40H116C130 40 126 48 142 48H148"/><path class="trace private" d="M25 61H49C68 61 62 40 82 40H116C130 40 126 48 142 48H148" pathLength="1" style="--delay:330ms"/><path d="M10 61h9"/><g class="prism"><path class="edge" d="M138 42v11l11 5.3 11 -5.3v-11Z"/><path class="spine" d="M149 47.3v11"/><path class="lid" d="M138 42l11 -5.3 11 5.3-11 5.3Z"/></g><g class="prism"><path class="edge" d="M138 68v11l11 5.3 11 -5.3v-11Z"/><path class="spine" d="M149 73.3v11"/><path class="lid" d="M138 68l11 -5.3 11 5.3-11 5.3Z"/></g><circle class="lid" cx="25" cy="61" r="4"/></g><g data-phase="3"><path d="M25 101H148"/><path class="trace private" d="M25 101H148" pathLength="1" style="--delay:495ms"/><path d="M10 101h9"/><g class="prism"><path class="edge" d="M138 95v11l11 5.3 11 -5.3v-11Z"/><path class="spine" d="M149 100.3v11"/><path class="lid" d="M138 95l11 -5.3 11 5.3-11 5.3Z"/></g><g class="highlight"><path d="M25 101H36C64 101 54 61 77 61"/><path class="trace" d="M25 101H36C64 101 54 61 77 61" pathLength="1" style="--delay:500ms"/></g><circle class="lid" cx="25" cy="101" r="4"/></g><g data-phase="1 3" class="shared"><g class="prism highlight"><path class="edge" d="M77 53v17l17 8.2 17 -8.2v-17Z"/><path class="spine" d="M94 61.2v17"/><path class="lid" d="M77 53l17 -8.2 17 8.2-17 8.2Z"/></g><path class="accent-stroke" d="M90.5 50.5v3c0 3.9 7 3.9 7 0v-3"/></g></svg>
+              <span class="figure-key" aria-hidden="true"><span data-zh="图 02">Fig. 02</span><span class="figure-action" data-zh="分步图解">How it works</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M8.8 3.5 13.3 8l-4.5 4.5"/></svg></span>
+            </a>
+            <div class="work-links">
+                <a href="https://arxiv.org/abs/2603.04971" data-zh="论文">Paper</a>
+                <button class="media-toggle" type="button" hidden aria-expanded="false" aria-controls="moue-media"><span data-zh="相关内容">Media</span><i data-icon="down"></i></button>
+                <div class="work-media" id="moue-media">
+                  <button type="button" class="preview-link" data-media="moue-cards"><span data-zh="图解">Cards</span><span class="poster" aria-hidden="true"><img class="en" width="480" height="270" loading="lazy" src="assets/moue/en-1.svg" alt=""><img class="zh" loading="lazy" width="360" height="480" src="assets/moue/zh-1.svg" alt=""><i data-icon="cards"></i></span></button>
+                  <a href="https://x.com/junyuan_shang/status/2134673888307286296" data-zh="X 原帖">X thread</a>
+                  <a href="https://www.xiaohongshu.com/discovery/item/6b27f0300000000012038c53?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABvSUAnFv-nKV1afKRzBI6y_Ucmma6vUqtpEobBcUJCdQ=&amp;xsec_source=pc_share" data-zh="小红书">RedNote</a>
+                </div>
+              </div>
+          </article>
+          <article class="work featured" id="itt" data-index="Inner Thinking Transformer: Leveraging Dynamic Depth Scaling to Foster Adaptive Internal Thinking" data-keywords="ITT 动态深度 循环 隐式推理 Yilong Chen, Junyuan Shang, Zhenyu Zhang, Yanxi Xie, Jiawei Sheng, Tingwen Liu, Shuohuan Wang, Yu Sun, Hua Wu, Haifeng Wang ACL 2025 2502.13842">
+            <div class="paper-info">
+              <p class="credit" data-short="ITT"><span>ACL 2025</span><span class="topic" data-zh="循环">Recurrence</span></p>
+              <h3><a href="https://arxiv.org/abs/2502.13842" title="Inner Thinking Transformer: Leveraging Dynamic Depth Scaling to Foster Adaptive Internal Thinking">Inner Thinking Transformer</a></h3>
+              <p class="summary-text" data-zh="难预测的词元可以在同一层多算一步。">Harder tokens can revisit the same layer.</p>
+            </div>
+            <a class="margin-figure" href="itt/" aria-haspopup="dialog" aria-controls="figure-viewer"
+              aria-label="Walk through the Inner Thinking Transformer diagram in three steps" data-label-zh="分步查看 Inner Thinking Transformer 原理图">
+              <svg class="plot thinking" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 122" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><g data-phase="1"><path class="soft-path" d="M60 8V19M80 5V14M100 8V19"/><circle class="node" cx="60" cy="8" r="2.4"/><circle class="node" cx="80" cy="5" r="2.4"/><circle class="signal-dot" cx="100" cy="8" r="2.55"/></g><g data-phase="1" class="slab slab-1"><path class="edge" d="M40 24v4l40 12 40-12v-4Z"/><path class="spine" d="M80 36v4"/><path class="lid" d="M40 24l40-12 40 12-40 12Z"/><path class="grid-etch" d="M60 18l40 12M60 30l40-12"/><path class="soft-path" d="M60 34v16M80 40v4M100 34v16"/><circle class="solid" cx="60" cy="24" r="2.5"/><circle class="solid" cx="80" cy="24" r="2.5"/><circle class="solid" cx="100" cy="24" r="3"/></g><g data-phase="2" class="slab slab-2"><path class="edge" d="M40 56v4l40 12 40-12v-4Z"/><path class="spine" d="M80 68v4"/><path class="lid" d="M40 56l40-12 40 12-40 12Z"/><path class="grid-etch" d="M60 50l40 12M60 62l40-12"/><path class="soft-path" d="M60 66v16M80 72v4M100 66v16"/><circle class="solid" cx="60" cy="56" r="2.5"/><circle class="solid" cx="80" cy="56" r="2.5"/><circle class="signal-dot" cx="100" cy="56" r="3"/></g><g data-phase="3" class="slab slab-3"><path class="edge" d="M40 88v4l40 12 40-12v-4Z"/><path class="spine" d="M80 100v4"/><path class="lid" d="M40 88l40-12 40 12-40 12Z"/><path class="grid-etch" d="M60 82l40 12M60 94l40-12"/><circle class="solid" cx="60" cy="88" r="2.5"/><circle class="solid" cx="80" cy="88" r="2.5"/><circle class="solid" cx="100" cy="88" r="3"/></g><g data-phase="3"><path d="M60 98v14M80 104v14M100 98v14"/><path d="M60 112m-3-5 3 5 3-5"/><path d="M80 118m-3-5 3 5 3-5"/><path d="M100 112m-3-5 3 5 3-5"/></g><g data-phase="2" class="highlight loop"><path d="M106 56C140 60 158 57 158 39C158 25 137 20 120 27Q100 34 100 50"/><path class="trace" d="M106 56C140 60 158 57 158 39C158 25 137 20 120 27Q100 34 100 50" pathLength="1" style="--delay:80ms"/><path d="M100 50m-3-5 3 5 3-5"/></g></svg>
+              <span class="figure-key" aria-hidden="true"><span data-zh="图 03">Fig. 03</span><span class="figure-action" data-zh="分步图解">How it works</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M8.8 3.5 13.3 8l-4.5 4.5"/></svg></span>
+            </a>
+            <p class="work-links"><a href="https://arxiv.org/abs/2502.13842" data-zh="论文">Paper</a></p>
+          </article>
+          <article class="work featured" id="ernie5" data-index="ERNIE 5.0 Technical Report" data-keywords="Baidu 百度 文心 5.0 多模态 MoE 弹性训练 elastic training Haifeng Wang, Hua Wu, Tian Wu, Yu Sun, Jing Liu, Dianhai Yu, et al. (including Junyuan Shang) Technical Report · 2026 2602.04705">
+            <div class="paper-info">
+              <p class="credit"><span data-zh="技术报告 · 2026">Technical Report · 2026</span><span class="topic" data-zh="弹性">Elasticity</span></p>
+              <h3><a href="https://arxiv.org/abs/2602.04705" title="ERNIE 5.0 Technical Report">ERNIE 5.0</a></h3>
+              <p class="summary-text" data-zh="一次训练，得到多种规模的模型。">One training run, a family of model sizes.</p>
+            </div>
+            <a class="margin-figure" href="ernie5/" aria-haspopup="dialog" aria-controls="figure-viewer"
+              aria-label="Walk through the ERNIE 5.0 diagram in three steps" data-label-zh="分步查看 ERNIE 5.0 原理图">
+              <svg class="plot elastic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 184 122" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><g class="prism"><path class="edge" d="M12 39v48l46 22.1 46 -22.1v-48Z"/><path class="spine" d="M58 61.1v48"/><path class="lid" d="M12 39l46 -22.1 46 22.1-46 22.1Z"/></g><path class="grid-etch" d="M23.5 33.48l46 22.08v48M92.5 33.48l-46 22.08v48M12 51l46 22.08 46 -22.08"/><path class="grid-etch" d="M35 27.96l46 22.08v48M81 27.96l-46 22.08v48M12 63l46 22.08 46 -22.08"/><path class="grid-etch" d="M46.5 22.44l46 22.08v48M69.5 22.44l-46 22.08v48M12 75l46 22.08 46 -22.08"/><g data-phase="1" class="level cue"><path class="accent-stroke" d="M12 63l46 22.1L104 63M12 39l46-22.1L104 39"/><path class="ruler" d="M6 39v24m-3-24h6M3 63h6"/></g><g data-phase="2" class="width cue"><path class="selection" d="M12 39l23-11 46 22-23 11Z"/><path class="ruler" d="M5 34l23-11m-24 9 2 4m21-15 2 4"/></g><g data-phase="3" class="subset cue"><circle class="signal-dot" cx="35" cy="39" r="3"/><circle class="signal-dot" cx="58" cy="50" r="3"/><circle class="signal-dot" cx="58" cy="28" r="3"/><circle class="signal-dot" cx="81" cy="39" r="3"/></g><g data-phase="1 2 3"><path class="soft-path" d="M109 62h13"/><path class="soft-path" d="M122 62m-5-3 5 3-5 3"/><path class="trace" d="M106 62h16" pathLength="1" style="--delay:200ms"/></g><g data-phase="1 2 3" class="mini"><g class="prism highlight"><path class="edge" d="M129 48v22l22 10.6 22 -10.6v-22Z"/><path class="spine" d="M151 58.6v22"/><path class="lid" d="M129 48l22 -10.6 22 10.6-22 10.6Z"/></g><path class="grid-etch" d="M140 42.72l22 10.56v22M162 42.72l-22 10.56v22M129 59l22 10.56 22 -10.56"/></g><g data-phase="1" class="cue"><g class="prism highlight"><path class="edge" d="M127 54v12l24 11.5 24 -11.5v-12Z"/><path class="spine" d="M151 65.5v12"/><path class="lid" d="M127 54l24 -11.5 24 11.5-24 11.5Z"/></g><path class="grid-etch" d="M139 48.24l24 11.52v12M163 48.24l-24 11.52v12M127 60l24 11.52 24 -11.52"/></g><g data-phase="2" class="cue"><g class="prism highlight"><path class="edge" d="M137 49v24l14 6.7 14 -6.7v-24Z"/><path class="spine" d="M151 55.7v24"/><path class="lid" d="M137 49l14 -6.7 14 6.7-14 6.7Z"/></g><path class="grid-etch" d="M144 45.64l14 6.72v24M158 45.64l-14 6.72v24M137 61l14 6.72 14 -6.72"/></g><g data-phase="3" class="cue"><g class="prism"><path class="edge" d="M127 49v24l24 11.5 24 -11.5v-24Z"/><path class="spine" d="M151 60.5v24"/><path class="lid" d="M127 49l24 -11.5 24 11.5-24 11.5Z"/></g><path class="grid-etch" d="M139 43.24l24 11.52v24M163 43.24l-24 11.52v24M127 61l24 11.52 24 -11.52"/><circle class="signal-dot" cx="139" cy="49" r="2.45"/><circle class="signal-dot" cx="151" cy="55" r="2.45"/></g></svg>
+              <span class="figure-key" aria-hidden="true"><span data-zh="图 04">Fig. 04</span><span class="figure-action" data-zh="分步图解">How it works</span><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M8.8 3.5 13.3 8l-4.5 4.5"/></svg></span>
+            </a>
+            <p class="work-links"><a href="https://arxiv.org/abs/2602.04705" data-zh="论文">Paper</a></p>
+          </article>
+            <div id="earlier" hidden>
+            <article class="work" id="mohd" data-index="Mixture of Hidden-Dimensions Transformer" data-keywords="MoHD routing sparse 稀疏 隐藏维度 路由 Junyuan Shang ICML 2025 2412.05644">
+              <h3><a href="https://arxiv.org/abs/2412.05644" title="Mixture of Hidden-Dimensions Transformer">MoHD</a></h3>
+              <p class="credit">ICML 2025</p>
+              <p class="summary-text" data-zh="除了共用的隐藏维度，路由器还会为每个词元选出一组额外的维度。">Every token uses a shared set of hidden dimensions. A router selects additional dimensions for each token.</p>
+              <p class="work-links"><a href="https://arxiv.org/abs/2412.05644" data-zh="论文">Paper</a></p>
+            </article>
+            <article class="work" id="dha" data-index="DHA: Learning Decoupled-Head Attention from Transformer Checkpoints via Adaptive Heads Fusion" data-keywords="Yilong Chen, Linhao Zhang, Junyuan Shang, Zhenyu Zhang, Tingwen Liu, Shuohuan Wang, Yu Sun NeurIPS 2024 2406.06567">
+              <h3><a href="https://arxiv.org/abs/2406.06567" title="DHA: Learning Decoupled-Head Attention from Transformer Checkpoints via Adaptive Heads Fusion">DHA</a></h3>
+              <p class="credit">NeurIPS 2024</p>
+              <p class="summary-text" data-zh="分别合并已有模型里的键头和值头，减少推理时需要的缓存。">Key and value heads can be merged separately in a trained Transformer to shrink its inference cache.</p>
+              <p class="work-links"><a href="https://arxiv.org/abs/2406.06567" data-zh="论文">Paper</a></p>
+            </article>
+            <article class="work" id="nacl" data-index="NACL: A General and Effective KV Cache Eviction Framework for LLMs at Inference Time" data-keywords="NACL long context inference 长文本 缓存 推理 Junyuan Shang ACL 2024 2408.03675">
+              <h3><a href="https://arxiv.org/abs/2408.03675" title="NACL: A General and Effective KV Cache Eviction Framework for LLMs at Inference Time">NACL</a></h3>
+              <p class="credit">ACL 2024</p>
+              <p class="summary-text" data-zh="模型读完一遍长提示词，就能选出需要保留的键和值，减少 KV 缓存占用。">We shrink the KV cache in a single pass as the model reads a long prompt.</p>
+              <p class="work-links"><a href="https://arxiv.org/abs/2408.03675" data-zh="论文">Paper</a><span>·</span><a href="https://github.com/PaddlePaddle/Research/tree/master/NLP/ACL2024-NACL" data-zh="代码">Code</a></p>
+            </article>
+            <article class="work" data-index="ERNIE 3.0: Large-scale Knowledge Enhanced Pre-training for Language Understanding and Generation" data-keywords="Baidu 百度 文心 3.0 Yu Sun, Shuohuan Wang, Shikun Feng, Siyu Ding, Chao Pang, Junyuan Shang, et al. Preprint · 2021 2107.02137">
+              <h3><a href="https://arxiv.org/abs/2107.02137" title="ERNIE 3.0: Large-scale Knowledge Enhanced Pre-training for Language Understanding and Generation">ERNIE 3.0</a></h3>
+              <p class="credit" data-zh="预印本 · 2021">Preprint · 2021</p>
+              <p class="summary-text" data-zh="我为 ERNIE 3.0 搭建了预训练数据流水线，整理了涵盖 11 个类别的中文语料。">I built the pretraining data pipeline for a Chinese corpus spanning 11 categories.</p>
+              <p class="work-links"><a href="https://arxiv.org/abs/2107.02137" data-zh="论文">Paper</a></p>
+            </article>
+            <article class="work" id="ernie-doc" data-index="ERNIE-Doc: A Retrospective Long-Document Modeling Transformer" data-keywords="ERNIE-Doc long context memory 百度 文心 长文档 记忆 回顾 Junyuan Shang ACL 2021 2012.15688">
+              <h3><a href="https://arxiv.org/abs/2012.15688" title="ERNIE-Doc: A Retrospective Long-Document Modeling Transformer">ERNIE-Doc</a></h3>
+              <p class="credit">ACL 2021</p>
+              <p class="summary-text" data-zh="让模型把长文档读两遍，读第二遍时就能借助后文理解前文。">Reading a document twice lets the model use later sections to interpret earlier ones.</p>
+              <p class="work-links"><a href="https://arxiv.org/abs/2012.15688" data-zh="论文">Paper</a><span>·</span><a href="https://github.com/PaddlePaddle/ERNIE/tree/legacy/repro/ernie-doc" data-zh="代码">Code</a></p>
+            </article>
+            <article class="work" data-index="GAMENet: Graph Augmented MEmory Networks for Recommending Medication Combination" data-keywords="Junyuan Shang, Cao Xiao, Tengfei Ma, Hongyan Li, Jimeng Sun AAAI 2019 1809.01852">
+              <h3><a href="https://arxiv.org/abs/1809.01852" title="GAMENet: Graph Augmented MEmory Networks for Recommending Medication Combination">GAMENet</a></h3>
+              <p class="credit">AAAI 2019</p>
+              <p class="summary-text" data-zh="早期研究，探索如何从病人的就诊历史和药物相互作用图中学习。">My earlier work on learning from patient histories and graphs of drug interactions.</p>
+              <p class="work-links"><a href="https://arxiv.org/abs/1809.01852" data-zh="论文">Paper</a><span>·</span><a href="https://github.com/sjy1203/GAMENet" data-zh="代码">Code</a></p>
+            </article>
+            </div>
+            <div class="more"><button id="past" aria-controls="earlier" aria-expanded="false"><span data-zh="更早的研究">Earlier work</span><i data-icon="down"></i></button>
+              <a href="https://scholar.google.com/citations?user=hU5tOV4AAAAJ&amp;hl=en"><span data-zh="全部论文">All papers</span><i data-icon="arrow-up"></i></a>
+            </div>
+        </section>
+        <div class="side">
+          <div class="atlas-preview">
+            <a id="atlas-entry" href="atlas/" aria-label="Research Atlas" data-label-zh="研究图谱">
+              <svg class="atlas-sign" width="29" height="21" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <g class="branch lower"><path d="M3 11H7C14 11 12 19 19 19H23"/><circle cx="23" cy="19" r="2"/></g>
+                <g class="branch middle"><path d="M3 11H27"/><circle cx="27" cy="11" r="2"/></g>
+                <g class="branch upper"><path d="M3 11H7C14 11 12 3 19 3H23"/><circle cx="23" cy="3" r="2"/></g>
+                <circle cx="3" cy="11" r="2.15"/>
+              </svg>
+              <span class="atlas-label"><span data-zh="研究图谱">Research Atlas</span><svg class="atlas-arrow" width="15" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" aria-hidden="true"><path d="M1.5 7h12M8 1.5 13.5 7 8 12.5"/></svg></span>
+            </a>
+            <div class="atlas-drawing" role="group" aria-label="Papers by year. Use the arrow keys to browse." data-label-zh="按年份浏览论文，可用方向键切换。">
+              <svg class="atlas-route" viewBox="0 0 268 74" aria-hidden="true" focusable="false">
+                <g stroke="currentColor" fill="none" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 37H15C28 37 32 11 47 11H164C179 11 183 37 198 37H261"/>
+                  <path d="M15 37C28 37 32 63 47 63H261"/>
+                  <path d="M164 63C179 63 183 37 198 37"/>
+                  <path class="verm" d="M209 11H261M216 11C230 11 234 37 249 37H261"/>
+                  <g class="stops" stroke-width="1.6">
+                    <circle cx="6" cy="37" data-stop="encase" r="3.1"/>
+                    <circle cx="54" cy="11" data-stop="game" r="3.2"/>
+                    <circle cx="54" cy="63" data-stop="gbert" r="3.2"/>
+                    <circle cx="105" cy="11" data-stop="doc" r="2.7"/>
+                    <circle cx="105" cy="63" data-stop="e3" r="2.7"/>
+                    <circle cx="155" cy="11" data-stop="nacl" r="3.2"/>
+                    <circle cx="155" cy="63" data-stop="mor" r="3.2"/>
+                    <circle cx="209" cy="37" data-stop="mohd" r="3"/>
+                    <circle class="verm" cx="209" cy="11" data-stop="itt" r="3"/>
+                    <circle cx="261" cy="63" data-stop="e5" r="3"/>
+                    <circle class="verm" cx="261" cy="37" data-stop="moue" r="3"/>
+                  </g>
+                  <path class="rush" pathLength="1" d="M6 37H15C28 37 32 11 47 11H164C179 11 183 37 198 37H261M209 11H261"/>
+                  <circle class="outer" cx="261" cy="11" r="6.6"/>
+                  <circle class="tip" cx="261" cy="11" data-stop="gdhc" r="3.5"/>
+                </g>
+              </svg>
+            </div>
+            <div class="atlas-caption" aria-hidden="true">
+              <span class="route-endpoints">
+                <span><time datetime="2017">2017</time><span data-zh="医疗 AI">Medical AI</span></span>
+                <span><time datetime="2026">2026</time><span data-zh="大模型架构">LLM architecture</span></span>
+              </span>
+              <span class="atlas-peek">
+                <span class="peek-credit"><b></b><time></time></span>
+                <span class="peek-subject"></span>
+                <svg width="16" height="14" viewBox="0 0 16 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"><path d="M1.5 7h12M8 1.5 13.5 7 8 12.5"/></svg>
+              </span>
+            </div>
+          </div>
+          <section id="updates" class="updates" aria-labelledby="updates-title">
+            <div class="updates-head">
+              <h2 class="rule" id="updates-title" data-zh="动态">Updates</h2>
+              <div id="update-filters" role="group" aria-label="Filter updates" data-label-zh="筛选动态" hidden>
+                <button type="button" data-filter="all" aria-controls="timeline" aria-pressed="true" data-zh="全部">All</button>
+                <button type="button" id="update-papers" data-filter="papers" aria-controls="timeline" aria-pressed="false" data-zh="论文">Papers</button>
+                <button type="button" id="update-posts" data-filter="posts" aria-controls="timeline" aria-pressed="false" data-zh="社交">Posts</button>
+                <button type="button" id="honors" data-filter="honors" aria-controls="timeline" aria-pressed="false" data-zh="荣誉">Honors</button>
+              </div>
+            </div>
+            <ol class="timeline" id="timeline" role="list">
+              <li id="pencil-and-loops" data-kind="posts">
+                <time datetime="2026-12-26" data-zh="2026.12.26">Dec 26, 2026</time><span class="post-origin"> · X</span>
+                <div class="update-copy">
+                  <p><span class="en" lang="en"><span class="post-prefix">X · </span><a href="https://x.com/junyuan_shang/status/2136661998511571215">Looping from step one</a><span class="post-sep"> · </span><a href="https://x.com/junyuan_shang/status/2136662001934090311">Two-pass teachers</a></span><span class="zh" lang="zh-CN"><span class="post-prefix">X · </span><a href="https://x.com/junyuan_shang/status/2136661998511571215">从第一步就循环训练</a><span class="post-sep"> · </span><a href="https://x.com/junyuan_shang/status/2136662001934090311">老师算两遍，学生算一遍？</a></span></p>
+                </div>
+              </li>
+              <li id="moue-news" data-kind="papers posts">
+                <time datetime="2026-12-20" data-zh="2026.12.20" aria-label="Announcement shared on 2026-12-20" data-label-zh="录用消息分享于 2026-12-20">Dec 20, 2026</time>
+                <div class="update-copy">
+                  <p><span class="en" lang="en"><a href="#moue">MoUE</a> accepted to <span class="keep">ICLR 2027</span>.</span><span class="zh" lang="zh-CN"><a href="#moue">MoUE</a> 获 <span class="keep">ICLR 2027</span> 录用。</span> <span class="update-links"><a id="moue-preprint" href="https://arxiv.org/abs/2603.04971" aria-label="MoUE · arXiv preprint · 2026-03-05" data-label-zh="MoUE · arXiv 预印本 · 2026-03-05">arXiv<i data-icon="arrow-up"></i></a><a href="https://x.com/junyuan_shang/status/2134673888307286296" aria-label="MoUE · Announcement on X · 2026-12-20" data-label-zh="MoUE · X 录用消息 · 2026-12-20">X<i data-icon="arrow-up"></i></a><a href="https://www.xiaohongshu.com/discovery/item/6b27f0300000000012038c53?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABvSUAnFv-nKV1afKRzBI6y_Ucmma6vUqtpEobBcUJCdQ=&amp;xsec_source=pc_share" aria-label="MoUE · Illustrated post on RedNote · 2026-12-20" data-label-zh="MoUE · 小红书图解 · 2026-12-20"><span data-zh="小红书">RedNote</span><i data-icon="arrow-up"></i></a></span></p>
+                </div>
+              </li>
+              <li id="gdhc-news" data-kind="papers posts">
+                <time datetime="2026-12-19" data-zh="2026.12.19" aria-label="Announcement shared on 2026-12-19" data-label-zh="录用消息分享于 2026-12-19">Dec 19, 2026</time>
+                <div class="update-copy">
+                  <p><span class="en" lang="en"><a href="#gdhc">GDHC</a> accepted to <span class="keep">ICLR 2027</span>.</span><span class="zh" lang="zh-CN"><a href="#gdhc">GDHC</a> 获 <span class="keep">ICLR 2027</span> 录用。</span> <span class="update-links"><a id="gdhc-preprint" href="https://arxiv.org/abs/2612.29156" aria-label="GDHC · arXiv preprint · 2026-12-17" data-label-zh="GDHC · arXiv 预印本 · 2026-12-17">arXiv<i data-icon="arrow-up"></i></a><a href="https://x.com/junyuan_shang/status/2133955458734190833" aria-label="GDHC · Announcement on X · 2026-12-19" data-label-zh="GDHC · X 录用消息 · 2026-12-19">X<i data-icon="arrow-up"></i></a><a id="gdhc-illustrated" href="https://www.xiaohongshu.com/discovery/item/6b2521f7000000001600b1f2?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABhYOoEr1nTa94CuFrQ2ATQCZrHpGfYd9IA7MzT7i-x1Y=&amp;xsec_source=pc_share" aria-label="GDHC · Illustrated post on RedNote · 2026-12-18" data-label-zh="GDHC · 小红书图解 · 2026-12-18"><span data-zh="小红书">RedNote</span><i data-icon="arrow-up"></i></a><a class="en film-link" data-media="gdhc-film" aria-haspopup="dialog" href="https://x.com/junyuan_shang/status/2136498245807509817" aria-label="GDHC · Pencil video · 2026-12-26" data-label-zh="GDHC · 铅笔视频 · 2026-12-26"><i data-icon="play"></i>Video</a><a class="zh film-link" data-media="gdhc-film" aria-haspopup="dialog" href="https://www.xiaohongshu.com/discovery/item/6b2f8338000000000f029ede?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABwkw6mrYMWCqii3b0SvIbKDsxgcL4GjEc5tZ5Tw6whS4=&amp;xsec_source=pc_share" aria-label="GDHC · Pencil video · 2026-12-26" data-label-zh="GDHC · 铅笔视频 · 2026-12-26"><i data-icon="play"></i>视频</a></span></p>
+                </div>
+              </li>
+              <li id="latex-typo" data-kind="posts">
+                <time datetime="2026-12-15" data-zh="2026.12.15">Dec 15, 2026</time>
+                <div class="update-copy">
+                  <p><span data-zh="七家机构的论文模板，同一个 LaTeX 拼写错误。">One LaTeX typo, seven labs’ paper templates.</span> <span class="update-links"><a href="https://www.xiaohongshu.com/discovery/item/6b216250000000000901cacc?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=AB1nXcEuR6u_6ciTgVoVSrjL7NBz4nym4xNtqRea-CyaU=&amp;xsec_source=pc_share" aria-label="LaTeX templates on RedNote" data-label-zh="论文模板的故事 · 小红书"><span data-zh="小红书">RedNote</span><i data-icon="arrow-up"></i></a></span></p>
+                </div>
+              </li>
+              <li id="ernie5-report" data-kind="papers">
+                <time datetime="2026-02-04" data-zh="2026.02.04">Feb 4, 2026</time>
+                <div class="update-copy">
+                  <p><span class="en" lang="en"><a href="https://arxiv.org/abs/2602.04705"><span class="keep">ERNIE 5.0</span> Technical Report</a> on arXiv.</span><span class="zh" lang="zh-CN"><a href="https://arxiv.org/abs/2602.04705"><span class="keep">ERNIE 5.0</span> 技术报告</a>已提交至 arXiv。</span></p>
+                </div>
+              </li>
+              <li id="acl-icml-2025" data-kind="papers">
+                <time datetime="2025-07" data-zh="2025.07">Jul 2025</time>
+                <div class="update-copy">
+                  <p><span class="en" lang="en"><a href="https://aclanthology.org/2025.acl-long.1369/">Inner Thinking Transformer</a> appeared at ACL and <a href="https://proceedings.mlr.press/v267/chen25bc.html">MoHD</a> at ICML.</span><span class="zh" lang="zh-CN"><a href="https://aclanthology.org/2025.acl-long.1369/">Inner Thinking Transformer</a> 发表于 ACL，<a href="https://proceedings.mlr.press/v267/chen25bc.html">MoHD</a> 发表于 ICML。</span></p>
+                </div>
+              </li>
+              <li id="baidu-2024" data-kind="honors">
+                <time datetime="2024" data-zh="2024 年">2024</time>
+                <div class="update-copy">
+                  <p><span data-zh="我们凭借文心一言项目获得百度最高奖。">Our team received Baidu’s Highest Award for ERNIE Bot.</span></p>
+                </div>
+              </li>
+              <li id="honors-2022" data-kind="honors">
+                <time datetime="2022" data-zh="2022 年">2022</time>
+                <div class="update-copy">
+                  <p><span class="en" lang="en">Our team received Baidu’s Highest Award for <span class="keep">ERNIE 3.0</span>.</span><span class="zh" lang="zh-CN">我们凭借 <span class="keep">ERNIE 3.0</span> 项目获得百度最高奖。</span></p>
+                  <p><span class="en" lang="en">Our team, <a href="https://aclanthology.org/2022.semeval-1.152/">X-PuDu</a>, won both subtasks of <a href="https://aclanthology.org/2022.semeval-1.146.pdf#page=7"><span class="keep">SemEval-2022 Task 7</span></a>.</span><span class="zh" lang="zh-CN">我们的 <a href="https://aclanthology.org/2022.semeval-1.152/">X-PuDu</a> 在 <a href="https://aclanthology.org/2022.semeval-1.146.pdf#page=7"><span class="keep">SemEval-2022 Task 7</span></a> 的两个子任务中均获第一。</span></p>
+                </div>
+              </li>
+              <li id="pku-scholarship" data-kind="honors">
+                <time datetime="2018" data-zh="2018 年">2018</time>
+                <div class="update-copy">
+                  <p><span data-zh="我在北京大学获得国家奖学金。">I received the China National Scholarship at Peking University.</span></p>
+                </div>
+              </li>
+              <li id="physionet-2017" data-kind="honors">
+                <time datetime="2017-09-27" data-zh="2017.09.27">Sep 27, 2017</time>
+                <div class="update-copy">
+                  <p><span class="en" lang="en">Our team tied for first in the <a href="https://physionet.org/news/post/326/">PhysioNet/CinC Challenge</a>.</span><span class="zh" lang="zh-CN">我们团队在 <a href="https://physionet.org/news/post/326/">PhysioNet/CinC Challenge</a> 中<span class="keep">并列第一</span>。</span></p>
+                </div>
+              </li>
+              <li id="hust-scholarship" data-kind="honors">
+                <time datetime="2015" data-zh="2015 年">2015</time>
+                <div class="update-copy">
+                  <p><span data-zh="我在华中科技大学获得国家奖学金。">I received the China National Scholarship at Huazhong University of Science and Technology.</span></p>
+                </div>
+              </li>
+            </ol>
+            <button id="timeline-more" type="button" aria-expanded="false" aria-controls="timeline" hidden>
+              <span>Full timeline</span><i data-icon="down"></i>
+            </button>
+            <span class="sr-only" id="update-status" role="status" aria-live="polite"></span>
+          </section>
+          <section id="notes" aria-labelledby="notes-title">
+            <h2 id="notes-title" class="rule" data-zh="观点与随笔">Writing</h2>
+            <article class="post" data-index="Could a two-pass teacher train a one-pass model?" data-keywords="distillation inference efficiency 教师 蒸馏 推理 teacher student X">
+              <a href="https://x.com/junyuan_shang/status/2136662001934090311"><span data-zh="让老师算两遍，能教会学生只算一遍吗？">Could a two-pass teacher train a one-pass model?</span><i data-icon="arrow-up"></i></a>
+              <span class="source">X</span>
+            </article>
+            <article class="post" data-index="What changes when you loop from step one?" data-keywords="looped architecture infra 训练 基础设施 X">
+              <a href="https://x.com/junyuan_shang/status/2136661998511571215"><span data-zh="从第一步就开始循环训练，会有什么变化？">What changes when you loop from step one?</span><i data-icon="arrow-up"></i></a>
+              <span class="source">X</span>
+            </article>
+            <article class="post" data-index="Explaining a paper with both ends of a pencil" data-keywords="GDHC 视频 二妮 Video residuals 小红书">
+              <a href="https://www.xiaohongshu.com/discovery/item/6b2f8338000000000f029ede?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABwkw6mrYMWCqii3b0SvIbKDsxgcL4GjEc5tZ5Tw6whS4=&amp;xsec_source=pc_share"><span data-zh="一支铅笔能讲清一篇 ICLR 论文吗？">Explaining a paper with both ends of a pencil</span><i data-icon="arrow-up"></i></a>
+              <span class="source" data-zh="小红书">RedNote</span>
+            </article>
+            <article class="post" data-index="How one typo traveled through seven labs’ paper templates" data-keywords="LaTeX ERNIE Pckage 文心 模板 族谱 小红书">
+              <a href="https://www.xiaohongshu.com/discovery/item/6b216250000000000901cacc?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=AB1nXcEuR6u_6ciTgVoVSrjL7NBz4nym4xNtqRea-CyaU=&amp;xsec_source=pc_share"><span data-zh="一个错字，传进了 7 家大厂的论文模板">How one typo traveled through seven labs’ paper templates</span><i data-icon="arrow-up"></i></a>
+              <span class="source" data-zh="小红书">RedNote</span>
+            </article>
+          </section>
+        </div>
+        <section id="projects" aria-labelledby="projects-title">
+          <h2 id="projects-title" class="rule" data-zh="开源项目">Open Source</h2>
+          <article class="repo" data-index="Awesome Loop" data-keywords="github awesome-loop looped transformers 循环模型">
+            <h3><a href="https://github.com/sjy1203/awesome-loop">Awesome Loop<i data-icon="arrow-up"></i></a></h3>
+            <p class="summary-text" data-zh="整理循环 Transformer 论文和开放模型，比较多跑一轮的计算成本。">A field guide to looped Transformers, with papers, open models and comparisons of what each extra pass costs.</p>
+          </article>
+          <article class="repo" data-index="Awesome Paper Template" data-keywords="github awesome-paper-template overleaf LaTeX 论文模板">
+            <h3><a href="https://github.com/sjy1203/awesome-paper-template">Awesome Paper Template<i data-icon="arrow-up"></i></a></h3>
+            <p class="summary-text" data-zh="大模型技术报告的 LaTeX 模板，以及各家模板之间的演变关系图。">LaTeX templates for LLM technical reports, with a family tree tracing how the styles evolved.</p>
+          </article>
+        </section>
+      </div>
+      <section id="contact" class="contact">
+        <h2 class="rule" data-zh="联系">Contact</h2>
+        <p class="channels">
+          <a href="https://x.com/junyuan_shang" aria-label="X · @junyuan_shang"><i data-icon="x"></i>@junyuan_shang<i data-icon="arrow-up"></i></a>
+          <a href="https://www.xiaohongshu.com/user/profile/60b51e7c00000000010089f6" aria-label="RedNote · 尚天" data-label-zh="小红书 · 尚天"><span class="red-mark" aria-hidden="true"><span data-zh="小红书">RedNote</span></span><span lang="zh-CN">尚天</span><i data-icon="arrow-up"></i></a>
+        </p>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap bottom">
+    <a href="#top" class="byline">© Junyuan Shang</a>
+    <a href="#top" id="to-home"><span data-zh="回到顶部">Back to top</span><i data-icon="up"></i></a>
+  </footer>
+  <dialog id="finder" aria-labelledby="find-title">
+    <form method="dialog" class="find-head">
+      <i data-icon="search"></i>
+      <label id="find-title" class="sr-only" for="query">Search</label>
+      <input type="search" id="query" placeholder="Search papers, posts and projects" autocomplete="off" spellcheck="false" autofocus>
+      <button type="submit" class="icon-btn" id="hide-search" aria-label="Close"><i data-icon="close"></i></button>
+    </form>
+    <div id="results"></div>
+  </dialog>
+
+  <dialog id="figure-viewer" aria-labelledby="figure-title" aria-describedby="figure-copy">
+    <div class="figure-head">
+      <span class="figure-num"></span>
+      <h2 id="figure-title"></h2>
+      <button class="icon-btn" id="close-figure" aria-label="Close" data-label-zh="关闭" autofocus><i data-icon="close"></i></button>
+    </div>
+    <div id="figure-paper" aria-hidden="true"></div>
+    <div class="figure-story">
+      <div role="group" id="figure-steps" aria-label="Diagram steps" data-label-zh="图解步骤"></div>
+      <p id="figure-copy" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div class="figure-foot">
+        <a id="figure-source" target="_blank" rel="noopener noreferrer"><span data-zh="论文">Paper</span><i data-icon="arrow-up"></i></a>
+        <a id="figure-page" target="_blank" rel="noopener"><span data-zh="独立页面">Full page</span><i data-icon="arrow-up"></i></a>
+        <button type="button" id="copy-figure"><i data-icon="link"></i><span data-zh="复制链接">Copy link</span></button>
+        <button type="button" id="save-figure" aria-label="Download SVG" data-label-zh="下载 SVG"><i data-icon="download"></i>SVG</button>
+        <button id="next-figure" type="button"><span></span><i data-icon="right"></i></button>
+      </div>
+      <span id="copy-status" class="sr-only" role="status"></span>
+      <input type="text" id="manual-copy" aria-label="Copy this link" data-label-zh="手动复制链接" readonly hidden>
+    </div>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="media-title">
+    <div class="viewer-head">
+      <h2 id="media-title"></h2>
+      <div class="media-locales" role="group" aria-label="Media language">
+        <button data-locale="en" lang="en" aria-pressed="true">EN</button>
+        <button data-locale="zh" lang="zh-CN" aria-pressed="false">中文</button>
+      </div>
+      <button class="icon-btn" id="close-viewer" aria-label="Close" data-label-zh="关闭"><i data-icon="close"></i></button>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="viewer-foot">
+      <div id="card-nav">
+        <button type="button" class="icon-btn" aria-label="Previous card" data-label-zh="上一张" id="prev"><i data-icon="left"></i></button>
+        <span id="position" role="status"></span>
+        <button type="button" class="icon-btn" aria-label="Next card" data-label-zh="下一张" id="next"><i data-icon="right"></i></button>
+      </div>
+      <a id="post-source" target="_blank" rel="noopener noreferrer"><span></span><i data-icon="arrow-up"></i></a>
+      <a id="media-paper" target="_blank" rel="noopener noreferrer"><span data-zh="论文">Paper</span><i data-icon="arrow-up"></i></a>
+    </div>
+    <details id="caption-box"><summary data-zh="查看文字说明">Text version</summary><div id="caption-text"></div></details>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<g id="ja-tier">
+      <path d="M-91 2 -26 -21 91 3 25 28Z" class="lit"/>
+      <path d="M-91 2 25 28 91 3V9L25 34 -91 8Z" class="shade"/>
+      <path d="M25 28V34M-69 7 -4 -16M-46 12 19 -11M-22 17 42 -7M1 23 65 -2M-68 -6 48 19M-47 -13 70 11" class="part"/>
+    </g>
+    <g id="ja-die">
+      <path class="lit" d="M0 0 23 -10 48 -4 25 6Z"/>
+      <path class="shade" d="M0 0 25 6 48 -4V10L25 20 0 14Z"/>
+      <path class="part" d="M25 6V20M7 1V15M16 4V18M30 4V18M38 1V14"/>
+    </g>
+    <g id="ja-bank">
+      <path d="M0 0 18 -8 140 17 122 25Z" class="lit"/>
+      <path d="M0 0 122 25 140 17V24L122 32 0 7Z" class="shade"/>
+      <path d="M20 4 38 -4M40 8 58 0M61 12.5 79 4M81 16.6 99 8M102 21 120 13M20 4V11M40 8V15M61 12.5V19.5M81 16.6V23.5M102 21V28M122 25V32" class="part"/>
+    </g>
+    <g id="ja-graph">
+      <path d="M0 0 22 -12 44 1 34 22 11 21Z M0 0 34 22 M22 -12 11 21 M11 21 44 1 M22 -12 34 22"/>
+      <circle cx="0" cy="0" r="4.2" class="lit"/><circle cx="22" cy="-12" r="4.2" class="lit"/>
+      <circle cx="44" cy="1" r="4.2" class="red"/><circle cx="34" cy="22" r="4.2" class="lit"/>
+      <circle cx="11" cy="21" r="4.2" class="lit"/>
+    </g>
+<symbol id="stack-depth" viewBox="0 0 360 74" overflow="visible">
+    <use href="#ja-tier" x="132" y="46"/>
+    <use href="#ja-tier" x="132" y="26"/>
+    <path d="M79 23V4 M133 27V8M183 37V18" class="part" stroke-dasharray="3 4"/>
+    <circle cx="79" cy="23" r="3.2" class="core"/><circle cx="133" cy="27" r="3.2" class="core"/><circle cx="183" cy="37" r="3.2" class="core"/>
+    <path d="M198 60 C262 90 279 8 224 19" class="hotwire" stroke-width="2.4"/>
+    <path d="M231 13 222 19 232 23" class="hotwire" stroke-width="2.2"/>
+    <path d="M265 37 H350" class="leader"/><circle cx="265" cy="37" r="3.2" class="lit"/>
+</symbol>
+<symbol id="stack-sparse" viewBox="0 74 360 74" overflow="visible">
+    <path d="M140 96 63 110 M140 96 167 130 M140 96 205 109 M140 96 110 83 M63 122 132 150 206 120 M165 138 132 150" class="part"/>
+    <path d="M110 83 140 96 165 131 M165 131 132 150" class="hotwire" stroke-width="2.1"/>
+    <use href="#ja-die" x="38" y="104"/><use href="#ja-die" x="87" y="86"/>
+    <use href="#ja-die" x="184" y="108"/>
+    <g style="color:var(--signal);stroke:var(--signal)"><use href="#ja-die" x="126" y="119"/></g>
+    <circle cx="140" cy="96" r="3" class="core"/><circle cx="132" cy="150" r="3" class="core"/>
+    <path d="M242 111H350" class="leader"/><circle cx="242" cy="111" r="3.2" class="lit"/>
+</symbol>
+<symbol id="stack-memory" viewBox="0 148 360 74" overflow="visible">
+    <use href="#ja-bank" x="92" y="158"/>
+    <use href="#ja-bank" x="62" y="172"/>
+    <use href="#ja-bank" x="32" y="186"/>
+    <path d="M93 198.5 111 190.5 131 194.6 113 202.6Z M102 180 120 172 141 176 123 184Z M194 179 212 171 232 175 214 183Z" class="red"/>
+    <path d="M242 185H350" class="leader"/><circle cx="242" cy="185" r="3.2" class="lit"/>
+</symbol>
+<symbol id="stack-training" viewBox="0 222 360 74" overflow="visible">
+    <use href="#ja-tier" x="132" y="248"/>
+    <path class="lit" d="M41 250V232L106 209L223 233V251L157 276Z"/>
+    <path class="shade" d="M41 232 157 258 223 233V251L157 276 41 250Z"/>
+    <path class="part" d="M157 258V276M41 241 157 267 223 242M64 237V255M87 242V260M110 248V265M134 253V271M179 250V267M201 242V259 M64 237 129 214M87 242 152 218M110 248 175 223M134 253 198 228M63 224 179 250M84 217 201 242"/>
+    <path d="M41 232 84 217 130 227 87 242Z" class="red"/>
+    <path d="M88 242V260L41 250V232" class="hotwire"/>
+    <path d="M235 259H350" class="leader"/><circle cx="235" cy="259" r="3.2" class="lit"/>
+</symbol>
+<symbol id="stack-health" viewBox="0 296 360 74" overflow="visible">
+    <use href="#ja-graph" x="50" y="325"/><use href="#ja-graph" x="164" y="328" transform="rotate(-18 186 333)"/>
+    <path d="M94 326Q130 298 170 350M84 347Q129 361 164 334" class="guide"/>
+    <path d="M94 326 164 334" class="hotwire"/>
+    <path d="M226 333H350" class="leader"/><circle cx="226" cy="333" r="3.2" class="lit"/>
+</symbol>
+
+<symbol id="stack-decoding" viewBox="0 0 360 74">
+  <path class="part" d="M38 47h35l32-22h46l38 26h36M73 47l32 12h42l42-8m-84-26 42 34M73 47l78-22 45-13h30"/>
+  <path class="hotwire" d="M38 47h35l32-22h46l38 26h36"/>
+  <g class="lit">
+    <circle cx="38" cy="47" r="4.5"/><circle cx="73" cy="47" r="4.5"/>
+    <circle cx="105" cy="59" r="4.5"/><circle cx="147" cy="59" r="4.5"/>
+    <circle cx="196" cy="12" r="4.5"/><circle cx="226" cy="12" r="4.5"/>
+  </g>
+  <g class="red"><circle cx="105" cy="25" r="4.6"/><circle cx="151" cy="25" r="4.6"/><circle cx="189" cy="51" r="4.6"/><circle cx="225" cy="51" r="4.6"/></g>
+  <path d="M244 37H350" class="leader"/><circle cx="244" cy="37" r="3.2" class="lit"/>
+</symbol>
+<symbol id="stack-video" viewBox="0 0 360 74">
+  <g class="lit"><path d="M32 18 97 6v42L32 60Z"/><path d="M93 21 158 9v42L93 63Z"/><path d="M154 24 219 12v42L154 66Z"/></g>
+  <path d="m32 52 14-16 10 6 16-21 21 17m0 17 14-16 10 6 16-21 21 17m0 17 14-16 10 6 16-21 25 20" class="part"/>
+  <path d="M51 28 127 29 203 24" class="guide"/>
+  <g class="red"><circle cx="51" cy="28" r="4"/><circle cx="127" cy="29" r="4"/><circle cx="203" cy="24" r="4"/></g>
+  <path d="M240 37H350" class="leader"/><circle cx="240" cy="37" r="3.2" class="lit"/>
+</symbol>

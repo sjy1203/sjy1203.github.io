@@ -1,0 +1,14 @@
+# Anthropic training, search and user-requested retrieval.
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Disallow: /
+
+# Also express a preference for hosted browsers. This is advisory.
+User-agent: Claude-Agent
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://sjy1203.github.io/sitemap.xml

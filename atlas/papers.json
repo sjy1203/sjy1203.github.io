@@ -1,0 +1,949 @@
+{
+  "milestones": [
+    {"name":["Medical AI","医疗 AI"], "focus":"encase", "stops":["encase"]},
+    {"name":["Graph learning","图学习"], "focus":"gbert", "stops":["game","gbert"]},
+    {"name":["Pretraining","预训练"], "focus":"e3", "stops":["doc","e3"]},
+    {"name":["Efficiency","高效建模"], "focus":"nacl", "stops":["nacl","mor"]},
+    {"name":["Depth & width","深度与宽度"], "focus":"itt", "stops":["itt","mohd"]},
+    {"name":["LLM architecture","大模型架构"], "focus":"gdhc", "stops":["gdhc","moue","e5"]}
+  ],
+  "themes": [
+    {
+      "id": "depth",
+      "label": [
+        "Depth",
+        "深度"
+      ],
+      "name": [
+        "Depth & residuals",
+        "深度与残差"
+      ],
+      "anchors": [
+        "itt",
+        "moue",
+        "gdhc"
+      ],
+      "thread": {
+        "title": ["How Transformers use depth", "Transformer 如何利用深度"],
+        "ideas": {
+          "itt": ["Reuse computation", "重复计算"],
+          "moue": ["Share parameters", "跨层共享"],
+          "gdhc": ["Retain information", "状态保留"]
+        }
+      },
+      "question": [
+        "How do layers reuse computation and carry information?",
+        "模型怎样复用层间计算，又如何保留信息？"
+      ]
+    },
+    {
+      "id": "sparse",
+      "label": [
+        "Sparsity",
+        "稀疏"
+      ],
+      "name": [
+        "Routing & sharing",
+        "路由与共享"
+      ],
+      "anchors": [
+        "mohd",
+        "uar",
+        "mvmoe"
+      ],
+      "question": [
+        "Which dimensions, heads or experts does each token need?",
+        "每个词元需要哪些维度、注意力头和专家？"
+      ]
+    },
+    {
+      "id": "memory",
+      "label": [
+        "Memory",
+        "记忆"
+      ],
+      "name": [
+        "Context & memory",
+        "上下文与记忆"
+      ],
+      "anchors": [
+        "doc",
+        "nacl",
+        "dha"
+      ],
+      "question": [
+        "What should a model remember as its context grows?",
+        "上下文越来越长，哪些信息值得保留？"
+      ]
+    },
+    {
+      "id": "training",
+      "label": [
+        "Training",
+        "训练"
+      ],
+      "name": [
+        "Pretraining & adaptation",
+        "预训练与适配"
+      ],
+      "anchors": [
+        "e3",
+        "titan",
+        "e5"
+      ],
+      "question": [
+        "How can a model transfer what it learns to new tasks and scales?",
+        "模型学到的知识，怎样迁移到新任务和不同规模的模型上？"
+      ]
+    },
+    {
+      "id": "decoding",
+      "label": [
+        "Decoding",
+        "解码"
+      ],
+      "name": [
+        "Prediction & decoding",
+        "预测与解码"
+      ],
+      "anchors": [
+        "verify",
+        "accept",
+        "echo"
+      ],
+      "question": [
+        "When do extra predictions make generation faster?",
+        "多预测几个词元，什么时候能让生成更快？"
+      ]
+    },
+    {
+      "id": "video",
+      "label": [
+        "Video",
+        "视频"
+      ],
+      "name": [
+        "Video representations",
+        "视频表征"
+      ],
+      "anchors": [
+        "videoar",
+        "resume",
+        "covisco"
+      ],
+      "question": [
+        "How can a model represent what changes between frames?",
+        "如何用更少的词元表示画面间的变化？"
+      ]
+    },
+    {
+      "id": "health",
+      "label": [
+        "Health & graphs",
+        "医疗与图学习"
+      ],
+      "name": [
+        "Health & graph learning",
+        "医疗与图学习"
+      ],
+      "anchors": [
+        "encase",
+        "game",
+        "gbert"
+      ],
+      "question": [
+        "How do we learn from signals, graphs and patient histories?",
+        "如何从生理信号、图结构和就诊历史中学习？"
+      ]
+    }
+  ],
+  "works": [
+    {
+      "id": "gdhc",
+      "short": "GDHC",
+      "display": "Gated Delta Hyper-Connections",
+      "year": 2026,
+      "venue": "arXiv",
+      "title": "Gated Delta Hyper-Connections: Separating Residual Mixing from State Retention",
+      "href": "https://arxiv.org/abs/2612.29156",
+      "themes": [
+        "depth"
+      ],
+      "tag": [
+        "State retention",
+        "状态保留"
+      ],
+      "summary": [
+        "Each layer learns how much of the previous state to keep, independently of how it mixes residual streams.",
+        "每层可以单独决定保留多少旧状态，以及怎样混合不同的残差流。"
+      ],
+      "accepted": "ICLR 2027",
+      "figure": "gdhc",
+      "home": true
+    },
+    {
+      "id": "mvmoe",
+      "short": "Multi-View MoE",
+      "display": "Multi-View Latent MoE",
+      "year": 2026,
+      "venue": "arXiv",
+      "title": "Multi-View Latent MoE: Letting Every Router Shape Expert Computation",
+      "href": "https://arxiv.org/abs/2610.40577",
+      "themes": [
+        "sparse"
+      ],
+      "tag": [
+        "Expert selection",
+        "专家选择"
+      ],
+      "summary": [
+        "Several routers vote on which experts to call. Their preferences also shape the computation inside each expert.",
+        "多个路由器共同选择专家，它们的偏好也参与专家内部的计算。"
+      ]
+    },
+    {
+      "id": "accept",
+      "short": "Acceptance",
+      "display": "When Does Better Acceptance Pay?",
+      "year": 2026,
+      "venue": "arXiv",
+      "title": "When Does Better Acceptance Pay? A Controlled Study of Speculative Decoding",
+      "href": "https://arxiv.org/abs/2610.24993",
+      "themes": [
+        "decoding"
+      ],
+      "tag": [
+        "Decoding speed",
+        "解码速度"
+      ],
+      "summary": [
+        "We compare six ways to draft tokens and measure when a longer accepted draft offsets the time spent producing it.",
+        "我们在相同条件下比较六种草稿方案，测量多接受几个词元何时能抵消起草的额外耗时。"
+      ]
+    },
+    {
+      "id": "echo",
+      "short": "ECHO",
+      "display": "ECHO · Efficient Causal Self-Recursion",
+      "year": 2026,
+      "venue": "arXiv",
+      "title": "ECHO: Efficient Causal Self-Recursion Beyond Auxiliary Multi-Token Prediction",
+      "href": "https://arxiv.org/abs/2610.24766",
+      "themes": [
+        "decoding",
+        "depth"
+      ],
+      "tag": [
+        "Multi-token prediction",
+        "多词元预测"
+      ],
+      "summary": [
+        "The model reuses its final layer to predict several future tokens. Sampling the recursion depth controls training cost.",
+        "让最后一层递归预测多个未来词元，通过采样递归深度控制训练成本。"
+      ]
+    },
+    {
+      "id": "covisco",
+      "short": "CoVisco",
+      "display": "CoVisco · Codec-Native Vision Encoding",
+      "year": 2026,
+      "venue": "arXiv",
+      "title": "CoVisco: Codec-Native Vision Encoder with Native Token Compression for Unified Image-Video Understanding",
+      "href": "https://arxiv.org/abs/2609.39924",
+      "themes": [
+        "video"
+      ],
+      "tag": [
+        "Visual encoding",
+        "视觉编码"
+      ],
+      "summary": [
+        "A shared image and video encoder compresses visual tokens as it encodes the input.",
+        "图像和视频共用一个视觉编码器，在编码过程中直接压缩视觉词元。"
+      ]
+    },
+    {
+      "id": "resume",
+      "short": "RESUME",
+      "display": "RESUME · Recurrent State Updates",
+      "year": 2026,
+      "venue": "arXiv",
+      "title": "RESUME: Recurrent State Updates from Motion and Residual Signals for Efficient Video Language Modeling",
+      "href": "https://arxiv.org/abs/2609.39563",
+      "themes": [
+        "video",
+        "memory"
+      ],
+      "tag": [
+        "Recurrent video state",
+        "视频状态更新"
+      ],
+      "summary": [
+        "A keyframe initializes a compact state. Motion vectors and residuals update it as the video unfolds.",
+        "关键帧初始化紧凑的视觉状态，后续帧用运动向量和残差信号更新它。"
+      ]
+    },
+    {
+      "id": "vesta",
+      "short": "VESTA",
+      "display": "From Intent to Evidence",
+      "year": 2026,
+      "venue": "arXiv",
+      "title": "From Intent to Evidence: Policy-Steered Multi-Strategy Retrieval for Long-Video Agents",
+      "href": "https://arxiv.org/abs/2608.31005",
+      "themes": [
+        "video"
+      ],
+      "tag": [
+        "Video retrieval",
+        "视频检索"
+      ],
+      "summary": [
+        "The question guides how a long-video agent looks for evidence, from a focused search to comparing competing explanations.",
+        "长视频智能体根据问题选择检索方式，聚焦一处、广泛查找或对比不同解释。"
+      ]
+    },
+    {
+      "id": "aviot",
+      "short": "AVIOT",
+      "display": "Video Token Compression with Optimal Transport",
+      "year": 2026,
+      "venue": "arXiv",
+      "title": "Aggregating Visual Information with Optimal Transport for VideoLM Token Compression",
+      "href": "https://arxiv.org/abs/2608.20473",
+      "themes": [
+        "video"
+      ],
+      "tag": [
+        "Token compression",
+        "词元压缩"
+      ],
+      "summary": [
+        "Optimal transport gathers information scattered across frames into a smaller set of tokens, guided by the question.",
+        "根据问题，用最优传输把分散在多帧中的信息汇聚到更少的词元里。"
+      ]
+    },
+    {
+      "id": "aoh",
+      "short": "AoH",
+      "display": "Autonomy-of-Heads",
+      "year": 2026,
+      "venue": "arXiv",
+      "title": "Autonomy-of-Heads: Data-Free Sparse Attention from Frozen Query-Key Geometry",
+      "href": "https://arxiv.org/abs/2608.06849",
+      "themes": [
+        "memory",
+        "sparse"
+      ],
+      "tag": [
+        "Head specialization",
+        "注意力头分工"
+      ],
+      "summary": [
+        "The geometry of query and key weights reveals which heads retrieve distant tokens without running calibration prompts.",
+        "从查询和键的权重结构判断哪些头负责远程检索，无需额外的校准样本。"
+      ]
+    },
+    {
+      "id": "verify",
+      "short": "Verification",
+      "display": "Lossy Verification in Speculative Decoding",
+      "year": 2026,
+      "venue": "arXiv",
+      "title": "Revisiting Lossy Verification in Speculative Decoding: Mechanisms, Trade-offs, and Failure Modes",
+      "href": "https://arxiv.org/abs/2607.26627",
+      "themes": [
+        "decoding"
+      ],
+      "tag": [
+        "Draft verification",
+        "草稿验证"
+      ],
+      "summary": [
+        "We examine how relaxing the test for accepting a draft changes the distribution and quality of generated text.",
+        "我们研究放宽草稿验收条件后，生成文本的概率分布和质量如何变化。"
+      ]
+    },
+    {
+      "id": "consa",
+      "short": "ConSA",
+      "display": "ConSA · Controllable Sparse Attention",
+      "year": 2026,
+      "venue": "arXiv",
+      "title": "ConSA: Controllable Sparsity in Hybrid Attention via Learnable Allocation",
+      "href": "https://arxiv.org/abs/2606.18056",
+      "themes": [
+        "memory",
+        "sparse"
+      ],
+      "tag": [
+        "Hybrid attention",
+        "混合注意力"
+      ],
+      "summary": [
+        "Given a sparsity target, the model learns where to use full attention and where a sliding window is enough.",
+        "给定稀疏度目标，让模型学习哪些位置需要全注意力，哪些只需滑动窗口。"
+      ]
+    },
+    {
+      "id": "sgt",
+      "short": "SGT",
+      "display": "Sparse Growing Transformer",
+      "year": 2026,
+      "venue": "ACL Findings",
+      "title": "Sparse Growing Transformer: Training-Time Sparse Depth Allocation via Progressive Attention Looping",
+      "href": "https://aclanthology.org/2026.findings-acl.307/",
+      "themes": [
+        "depth",
+        "sparse"
+      ],
+      "tag": [
+        "Growing depth",
+        "渐进加深"
+      ],
+      "summary": [
+        "During training, selected attention heads begin to loop, starting in deeper layers and moving toward shallower ones.",
+        "训练过程中从深层逐步扩展到浅层，只让选中的注意力头参与循环。"
+      ]
+    },
+    {
+      "id": "uar",
+      "short": "UAR",
+      "display": "Uncertainty-Aware Routing",
+      "year": 2026,
+      "venue": "ACL",
+      "title": "Uncertainty-Aware Routing for Principled Alignment with MoE Dynamics",
+      "href": "https://aclanthology.org/2026.acl-long.1801/",
+      "themes": [
+        "sparse"
+      ],
+      "tag": [
+        "Adaptive routing",
+        "自适应路由"
+      ],
+      "summary": [
+        "A router uses uncertainty to decide when to call more experts and when to balance their workloads.",
+        "路由器依据不确定性，决定何时调用更多专家、何时平衡专家的负载。"
+      ]
+    },
+    {
+      "id": "moue",
+      "short": "MoUE",
+      "display": "Mixture of Universal Experts",
+      "year": 2026,
+      "venue": "arXiv",
+      "title": "Mixture of Universal Experts: Scaling Virtual Width via Depth-Width Transformation",
+      "href": "https://arxiv.org/abs/2603.04971",
+      "themes": [
+        "sparse",
+        "depth"
+      ],
+      "tag": [
+        "Expert sharing",
+        "跨层共享"
+      ],
+      "summary": [
+        "Experts can serve multiple layers, giving each layer a wider pool to choose from.",
+        "不同层可以调用同一批专家，让每层有更多选择。"
+      ],
+      "accepted": "ICLR 2027",
+      "figure": "moue",
+      "home": true
+    },
+    {
+      "id": "e5",
+      "short": "ERNIE 5.0",
+      "year": 2026,
+      "venue": "Technical report",
+      "title": "ERNIE 5.0 Technical Report",
+      "href": "https://arxiv.org/abs/2602.04705",
+      "themes": [
+        "training",
+        "sparse",
+        "video"
+      ],
+      "tag": [
+        "Elastic training",
+        "弹性训练"
+      ],
+      "summary": [
+        "One training run produces a family of model sizes for text, images, audio and video.",
+        "一次训练得到一组不同规模的模型，统一处理文本、图像、音频和视频。"
+      ],
+      "figure": "ernie5",
+      "home": true
+    },
+    {
+      "id": "videoar",
+      "short": "VideoAR",
+      "display": "VideoAR · Autoregressive Video Generation",
+      "year": 2026,
+      "venue": "arXiv",
+      "title": "VideoAR: Autoregressive Video Generation via Next-Frame & Scale Prediction",
+      "href": "https://arxiv.org/abs/2601.05966",
+      "themes": [
+        "video"
+      ],
+      "tag": [
+        "Video generation",
+        "视频生成"
+      ],
+      "summary": [
+        "An autoregressive model predicts the next frame and builds its details across spatial scales.",
+        "自回归模型预测下一帧，再从粗到细生成不同尺度的画面。"
+      ]
+    },
+    {
+      "id": "itt",
+      "short": "ITT",
+      "display": "Inner Thinking Transformer",
+      "year": 2025,
+      "venue": "ACL",
+      "title": "Inner Thinking Transformer: Leveraging Dynamic Depth Scaling to Foster Adaptive Internal Thinking",
+      "href": "https://aclanthology.org/2025.acl-long.1369/",
+      "themes": [
+        "depth"
+      ],
+      "tag": [
+        "Adaptive depth",
+        "动态深度"
+      ],
+      "summary": [
+        "Harder tokens can revisit the same Transformer layer, spending extra computation where it helps.",
+        "难预测的词元可以在同一层多算几次，把计算用在更需要的地方。"
+      ],
+      "figure": "itt",
+      "home": true
+    },
+    {
+      "id": "mohd",
+      "short": "MoHD",
+      "display": "Mixture of Hidden-Dimensions",
+      "year": 2025,
+      "venue": "ICML",
+      "title": "Mixture of Hidden-Dimensions: Not All Hidden-States’ Dimensions are Needed in Transformer",
+      "href": "https://proceedings.mlr.press/v267/chen25bc.html",
+      "themes": [
+        "sparse"
+      ],
+      "tag": [
+        "Dimension routing",
+        "维度路由"
+      ],
+      "summary": [
+        "Tokens share a core set of hidden dimensions. A router selects extra dimensions for each token.",
+        "除了共享的隐藏维度，路由器还会为每个词元选出一组额外的维度。"
+      ],
+      "home": true
+    },
+    {
+      "id": "mor",
+      "short": "MoR",
+      "display": "MoR · Mixture of Ranks",
+      "year": 2024,
+      "venue": "arXiv",
+      "title": "MoR: Mixture of Ranks for Low-Rank Adaptation Tuning",
+      "href": "https://arxiv.org/abs/2410.13408",
+      "themes": [
+        "sparse",
+        "training"
+      ],
+      "tag": [
+        "Low-rank adaptation",
+        "低秩适配"
+      ],
+      "summary": [
+        "The input guides how the model combines representations learned at different LoRA ranks.",
+        "模型根据输入，组合不同 LoRA 秩下学到的信息。"
+      ]
+    },
+    {
+      "id": "dha",
+      "short": "DHA",
+      "display": "Decoupled-Head Attention",
+      "year": 2024,
+      "venue": "NeurIPS",
+      "title": "DHA: Learning Decoupled-Head Attention from Transformer Checkpoints via Adaptive Heads Fusion",
+      "href": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/518a75257f37b32f711082dff33c2ffc-Abstract.html",
+      "themes": [
+        "memory",
+        "sparse"
+      ],
+      "tag": [
+        "Head fusion",
+        "注意力头合并"
+      ],
+      "summary": [
+        "Merging key and value heads independently shrinks a trained model’s inference cache.",
+        "在已有模型中分别合并键头和值头，缩小推理时的 KV 缓存。"
+      ],
+      "home": true
+    },
+    {
+      "id": "nacl",
+      "short": "NACL",
+      "display": "NACL · KV Cache Eviction",
+      "year": 2024,
+      "venue": "ACL",
+      "title": "NACL: A General and Effective KV Cache Eviction Framework for LLM at Inference Time",
+      "href": "https://aclanthology.org/2024.acl-long.428/",
+      "themes": [
+        "memory",
+        "sparse"
+      ],
+      "tag": [
+        "Cache eviction",
+        "缓存淘汰"
+      ],
+      "summary": [
+        "The model selects which keys and values to keep in a single pass over a long prompt.",
+        "模型只读一遍长提示词，就能选出值得保留的键和值。"
+      ],
+      "home": true
+    },
+    {
+      "id": "lemon",
+      "short": "LEMON",
+      "display": "LEMON · Linear Parameter Fusion",
+      "year": 2024,
+      "venue": "ACL",
+      "title": "LEMON: Reviving Stronger and Smaller LMs from Larger LMs with Linear Parameter Fusion",
+      "href": "https://aclanthology.org/2024.acl-long.434/",
+      "themes": [
+        "training"
+      ],
+      "tag": [
+        "Parameter fusion",
+        "参数融合"
+      ],
+      "summary": [
+        "Combining layers and dimensions from a larger model gives a smaller language model its starting weights.",
+        "沿层和隐藏维度融合大模型的参数，用它们来初始化小模型。"
+      ]
+    },
+    {
+      "id": "xpudu",
+      "short": "X-PuDu",
+      "display": "X-PuDu at SemEval 2022",
+      "year": 2022,
+      "venue": "SemEval",
+      "title": "X-PuDu at SemEval-2022 Task 7: A Replaced Token Detection Task Pre-trained Model with Pattern-aware Ensembling for Identifying Plausible Clarifications",
+      "href": "https://aclanthology.org/2022.semeval-1.152/",
+      "themes": [
+        "training"
+      ],
+      "tag": [
+        "Language understanding",
+        "语言理解"
+      ],
+      "summary": [
+        "A model trained to detect replaced words ranks possible ways to clarify an ambiguous instruction.",
+        "用经过替换词检测预训练的模型，判断哪种补充说明更符合原有指令。"
+      ]
+    },
+    {
+      "id": "titan",
+      "short": "ERNIE 3.0 Titan",
+      "display": "ERNIE 3.0 Titan",
+      "year": 2021,
+      "venue": "arXiv",
+      "title": "ERNIE 3.0 Titan: Exploring Larger-scale Knowledge Enhanced Pre-training for Language Understanding and Generation",
+      "href": "https://arxiv.org/abs/2112.12731",
+      "themes": [
+        "training"
+      ],
+      "tag": [
+        "Scaling",
+        "规模扩展"
+      ],
+      "summary": [
+        "Titan scales knowledge-enhanced pretraining for both language understanding and generation.",
+        "将知识增强预训练扩展到更大的模型，同时训练语言理解与生成能力。"
+      ]
+    },
+    {
+      "id": "e3",
+      "short": "ERNIE 3.0",
+      "display": "ERNIE 3.0",
+      "year": 2021,
+      "venue": "arXiv",
+      "title": "ERNIE 3.0: Large-scale Knowledge Enhanced Pre-training for Language Understanding and Generation",
+      "href": "https://arxiv.org/abs/2107.02137",
+      "themes": [
+        "training"
+      ],
+      "tag": [
+        "Pretraining data",
+        "预训练数据"
+      ],
+      "summary": [
+        "I built the pretraining data pipeline for a Chinese corpus spanning 11 categories.",
+        "我为 ERNIE 3.0 搭建了预训练数据流水线，整理了涵盖 11 个类别的中文语料。"
+      ],
+      "home": true
+    },
+    {
+      "id": "doc",
+      "short": "ERNIE-Doc",
+      "display": "ERNIE-Doc",
+      "year": 2021,
+      "venue": "ACL",
+      "title": "ERNIE-Doc: A Retrospective Long-Document Modeling Transformer",
+      "href": "https://aclanthology.org/2021.acl-long.227/",
+      "themes": [
+        "memory"
+      ],
+      "tag": [
+        "Long documents",
+        "长文档建模"
+      ],
+      "summary": [
+        "On a second reading, the model uses later passages to interpret the start of a document.",
+        "第二遍阅读时，模型能借助后文重新理解文档开头。"
+      ],
+      "home": true
+    },
+    {
+      "id": "pvsc",
+      "short": "PVSC-RL",
+      "display": "Personalized Vital Signs Control",
+      "year": 2021,
+      "venue": "Biomed. Signal Process. Control",
+      "title": "Personalized Vital Signs Control Based on Continuous Action-Space Reinforcement Learning with Supervised Experience",
+      "href": "https://doi.org/10.1016/j.bspc.2021.102847",
+      "themes": [
+        "health"
+      ],
+      "tag": [
+        "Vital signs",
+        "生命体征"
+      ],
+      "summary": [
+        "We study how supervised experience can guide a continuous-action reinforcement learning model for vital signs.",
+        "研究如何用有监督的经验引导连续动作空间中的强化学习模型，对生命体征进行建模。"
+      ]
+    },
+    {
+      "id": "confidence",
+      "short": "Confidence",
+      "display": "Confidence in Health-Condition Assessment",
+      "year": 2020,
+      "venue": "Sensors",
+      "title": "Addressing Noise and Skewness in Interpretable Health-Condition Assessment by Learning Model Confidence",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/33352690/",
+      "themes": [
+        "health"
+      ],
+      "tag": [
+        "Signal quality",
+        "信号质量"
+      ],
+      "summary": [
+        "A confidence model accounts for noisy segments and uneven class frequencies when interpreting sensor records.",
+        "学习模型的置信度，在解释传感器记录时考虑片段噪声和类别不均衡。"
+      ]
+    },
+    {
+      "id": "shot",
+      "short": "Knowledge-shot",
+      "display": "Knowledge-shot Learning",
+      "year": 2020,
+      "venue": "Neurocomputing",
+      "title": "Knowledge-shot Learning: An Interpretable Deep Model for Classifying Imbalanced Electrocardiography Data",
+      "href": "https://doi.org/10.1016/j.neucom.2020.07.045",
+      "themes": [
+        "health"
+      ],
+      "tag": [
+        "Rare classes",
+        "稀有类别"
+      ],
+      "summary": [
+        "The model uses domain knowledge to classify ECGs when some rhythms appear far less often than others.",
+        "当部分心律类型的样本很少时，用领域知识帮助模型对心电图分类。"
+      ]
+    },
+    {
+      "id": "review",
+      "short": "ECG review",
+      "display": "Deep Learning for ECG Data",
+      "year": 2020,
+      "venue": "Comput. Biol. Med.",
+      "title": "Opportunities and Challenges of Deep Learning Methods for Electrocardiogram Data: A Systematic Review",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/32658725/",
+      "themes": [
+        "health"
+      ],
+      "tag": [
+        "Systematic review",
+        "系统综述"
+      ],
+      "summary": [
+        "We review the datasets, tasks and limitations of deep learning studies on electrocardiograms.",
+        "系统梳理心电图深度学习研究中的数据集、任务与局限。"
+      ]
+    },
+    {
+      "id": "genn",
+      "short": "GENN",
+      "display": "GENN · Graph Energy Neural Networks",
+      "year": 2019,
+      "venue": "arXiv",
+      "title": "GENN: Predicting Correlated Drug-drug Interactions with Graph Energy Neural Networks",
+      "href": "https://arxiv.org/abs/1910.02107",
+      "themes": [
+        "health"
+      ],
+      "tag": [
+        "Graph energy models",
+        "图能量模型"
+      ],
+      "summary": [
+        "An energy model captures correlations between different types of edges in a drug interaction graph.",
+        "用能量模型表示药物相互作用图中不同类型的边之间的关联。"
+      ]
+    },
+    {
+      "id": "rcr",
+      "short": "RCR-Net",
+      "display": "K-margin RCR-Net",
+      "year": 2019,
+      "venue": "IJCAI",
+      "title": "K-margin-based Residual-Convolution-Recurrent Neural Network for Atrial Fibrillation Detection",
+      "href": "https://www.ijcai.org/proceedings/2019/839",
+      "themes": [
+        "health"
+      ],
+      "tag": [
+        "ECG sequences",
+        "心电序列"
+      ],
+      "summary": [
+        "A recurrent model combines evidence across noisy ECG segments for atrial fibrillation detection.",
+        "用循环网络汇集多个含噪心电片段的证据，研究心房颤动检测。"
+      ]
+    },
+    {
+      "id": "gbert",
+      "short": "G-BERT",
+      "display": "G-BERT · Graph Augmented Transformers",
+      "year": 2019,
+      "venue": "IJCAI",
+      "title": "Pre-training of Graph Augmented Transformers for Medication Recommendation",
+      "href": "https://www.ijcai.org/Proceedings/2019/825",
+      "themes": [
+        "health",
+        "training"
+      ],
+      "tag": [
+        "Graph pretraining",
+        "图预训练"
+      ],
+      "summary": [
+        "A Transformer learns from single visits using the hierarchy of medical codes.",
+        "把医疗编码的层级关系引入 Transformer，用单次就诊记录做预训练。"
+      ]
+    },
+    {
+      "id": "ecg",
+      "short": "ECG ensemble",
+      "display": "Neural Networks and Engineered ECG Features",
+      "year": 2019,
+      "venue": "Physiol. Meas.",
+      "title": "Combining Deep Neural Networks and Engineered Features for Cardiac Arrhythmia Detection from ECG Recordings",
+      "href": "https://pubmed.ncbi.nlm.nih.gov/30943458/",
+      "themes": [
+        "health"
+      ],
+      "tag": [
+        "Feature fusion",
+        "特征融合"
+      ],
+      "summary": [
+        "We study how features designed by experts complement neural representations of heart rhythms.",
+        "研究手工设计的心电特征与神经网络学到的心律表征如何互补。"
+      ]
+    },
+    {
+      "id": "game",
+      "short": "GAMENet",
+      "display": "GAMENet",
+      "year": 2019,
+      "venue": "AAAI",
+      "title": "GAMENet: Graph Augmented MEmory Networks for Recommending Medication Combination",
+      "href": "https://arxiv.org/abs/1809.01852",
+      "themes": [
+        "health",
+        "memory"
+      ],
+      "tag": [
+        "Graph memory",
+        "图记忆"
+      ],
+      "summary": [
+        "A memory network brings together visit histories and a graph of drug interactions.",
+        "用图记忆网络把就诊历史与药物相互作用图结合起来，研究用药组合推荐。"
+      ],
+      "home": true
+    },
+    {
+      "id": "meds",
+      "short": "MIML",
+      "display": "Knowledge-Guided Medicines Prediction",
+      "year": 2018,
+      "venue": "ACML",
+      "title": "Knowledge Guided Multi-instance Multi-label Learning via Neural Networks in Medicines Prediction",
+      "href": "https://proceedings.mlr.press/v95/shang18c.html",
+      "themes": [
+        "health"
+      ],
+      "tag": [
+        "Multi-label learning",
+        "多标签学习"
+      ],
+      "summary": [
+        "We use medical hierarchies to model how a set of diagnoses relates to a set of medications.",
+        "用医学知识的层级结构对多种诊断和多种药物之间的关系建模。"
+      ]
+    },
+    {
+      "id": "cgnf",
+      "short": "CGNF",
+      "year": 2018,
+      "venue": "OpenReview",
+      "title": "CGNF: Conditional Graph Neural Fields",
+      "href": "https://openreview.net/forum?id=ryxMX2R9YQ",
+      "themes": [
+        "health"
+      ],
+      "tag": [
+        "Node classification",
+        "节点分类"
+      ],
+      "summary": [
+        "Conditional random fields let a graph network model dependencies between neighboring node labels.",
+        "通过条件随机场，让图网络对相邻节点标签之间的依赖关系建模。"
+      ]
+    },
+    {
+      "id": "encase",
+      "short": "ENCASE",
+      "display": "ENCASE · ECG Classification",
+      "year": 2017,
+      "venue": "CinC",
+      "title": "ENCASE: An Ensemble Classifier for ECG Classification Using Expert Features and Deep Neural Networks",
+      "href": "https://www.cinc.org/archives/2017/pdf/178-245.pdf",
+      "themes": [
+        "health"
+      ],
+      "tag": [
+        "ECG classification",
+        "心电图分类"
+      ],
+      "summary": [
+        "An ensemble combines expert features and neural networks to classify short ECG recordings.",
+        "结合专家设计的特征和神经网络，对短时心电记录进行分类。"
+      ]
+    }
+  ]
+}

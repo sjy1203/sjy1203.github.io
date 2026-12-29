@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" font-family="Helvetica, Arial, PingFang SC, Microsoft YaHei, sans-serif" lang="en">
+<title>Mixture of Universal Experts</title>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="0.7"><stop stop-color="#093891"/><stop offset=".57" stop-color="#1267da"/><stop offset="1" stop-color="#0747aa"/></linearGradient></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="url(#sky)"/>
+<g opacity=".14" fill="none" stroke="#98ebff" stroke-width="1.5">
+<path d="M592 0 C1152 576 1152 32 1655 603"/>
+<path d="M605 0 C1152 576 1171 32 1655 616"/>
+<path d="M618 0 C1152 576 1190 32 1655 629"/>
+<path d="M631 0 C1152 576 1209 32 1655 642"/>
+<path d="M644 0 C1152 576 1228 32 1655 655"/>
+<path d="M657 0 C1152 576 1247 32 1655 668"/>
+<path d="M670 0 C1152 576 1266 32 1655 681"/>
+<path d="M683 0 C1152 576 1285 32 1655 694"/>
+<path d="M696 0 C1152 576 1304 32 1655 707"/>
+<path d="M709 0 C1152 576 1323 32 1655 720"/>
+<path d="M722 0 C1152 576 1342 32 1655 733"/>
+<path d="M735 0 C1152 576 1361 32 1655 746"/>
+<path d="M748 0 C1152 576 1380 32 1655 759"/>
+<path d="M761 0 C1152 576 1399 32 1655 772"/>
+<path d="M774 0 C1152 576 1418 32 1655 785"/>
+<path d="M787 0 C1152 576 1437 32 1655 798"/>
+<path d="M800 0 C1152 576 1456 32 1655 811"/>
+<path d="M813 0 C1152 576 1475 32 1655 824"/>
+<path d="M826 0 C1152 576 1494 32 1655 837"/>
+<path d="M839 0 C1152 576 1513 32 1655 850"/>
+<path d="M852 0 C1152 576 1532 32 1655 863"/>
+<path d="M865 0 C1152 576 1551 32 1655 876"/>
+<path d="M878 0 C1152 576 1570 32 1655 889"/>
+<path d="M891 0 C1152 576 1589 32 1655 902"/>
+<path d="M304 950 C1104 450 1152 1020 1624 369"/>
+<path d="M320 950 C1104 450 1152 1020 1624 395"/>
+<path d="M336 950 C1104 450 1152 1020 1624 421"/>
+<path d="M352 950 C1104 450 1152 1020 1624 447"/>
+<path d="M368 950 C1104 450 1152 1020 1624 473"/>
+<path d="M384 950 C1104 450 1152 1020 1624 499"/>
+<path d="M400 950 C1104 450 1152 1020 1624 525"/>
+<path d="M416 950 C1104 450 1152 1020 1624 551"/>
+<path d="M432 950 C1104 450 1152 1020 1624 577"/>
+<path d="M448 950 C1104 450 1152 1020 1624 603"/>
+<path d="M464 950 C1104 450 1152 1020 1624 629"/>
+<path d="M480 950 C1104 450 1152 1020 1624 655"/>
+<path d="M496 950 C1104 450 1152 1020 1624 681"/>
+<path d="M512 950 C1104 450 1152 1020 1624 707"/>
+<path d="M528 950 C1104 450 1152 1020 1624 733"/>
+<path d="M544 950 C1104 450 1152 1020 1624 759"/>
+<path d="M560 950 C1104 450 1152 1020 1624 785"/>
+<path d="M576 950 C1104 450 1152 1020 1624 811"/>
+</g>
+<rect x="0" y="0" width="1600" height="111" rx="0" fill="white"/>
+<rect x="0" y="105" width="226" height="6" rx="0" fill="#e1384b"/>
+<rect x="226" y="105" width="1374" height="6" rx="0" fill="#2c81ed"/>
+<text x="65" y="70" font-size="43" font-weight="800" fill="#0b2c55" text-anchor="start" letter-spacing="1">ERNIE</text>
+<path d="M253 29L253 79" stroke="#ccdae9" stroke-width="3" fill="none"/>
+<text x="292" y="70" font-size="42" font-weight="750" fill="#0b2c55" text-anchor="start" letter-spacing="0">ICLR 2027</text>
+<rect x="539" y="22" width="222" height="62" rx="8" fill="#75f0e3"/>
+<text x="650" y="65" font-size="35" font-weight="750" fill="#0b2c55" text-anchor="middle" letter-spacing="0">Accepted</text>
+<text x="1535" y="65" font-size="28" font-weight="500" fill="#516b8c" text-anchor="end" letter-spacing="0">arXiv  2603.04971</text>
+<text x="76" y="392" font-size="247" font-weight="800" fill="white" text-anchor="start" letter-spacing="-12">MoUE</text>
+<text x="80" y="490" font-size="55" font-weight="700" fill="white" text-anchor="start" letter-spacing="-1.3">Mixture of Universal Experts</text>
+<text x="80" y="555" font-size="33" font-weight="400" fill="#dbebff" text-anchor="start" letter-spacing="-0.25">Scaling Virtual Width via Depth-Width Transformation</text>
+<path d="M80 637L870 637" stroke="#79b4f0" stroke-width="2" fill="none"/>
+<text x="80" y="718" font-size="48" font-weight="700" fill="white" text-anchor="start" letter-spacing="0">Different layers can call</text>
+<text x="80" y="778" font-size="48" font-weight="700" fill="#75f0e3" text-anchor="start" letter-spacing="0">the same expert.</text>
+<g transform="translate(966 210)"><rect x="0" y="0" width="568" height="584" rx="22" fill="#ffffff"/><text x="284" y="68" font-size="36" font-weight="700" fill="#0b2c55" text-anchor="middle" letter-spacing="0">One shared expert</text><text x="284" y="112" font-size="24" font-weight="450" fill="#516b8c" text-anchor="middle" letter-spacing="0">A token’s path through three layers</text><path d="M38 148L530 148" stroke="#d4e1f3" stroke-width="2" fill="none"/><path d="M422 232H457 Q481 232 481 256V410 Q481 434 457 434H422" fill="none" stroke="#08796d" stroke-width="4" stroke-dasharray="8 8"/><text x="48" y="242" font-size="30" font-weight="700" fill="#0b2c55" text-anchor="start" letter-spacing="0">Layer 1</text><rect x="205" y="195" width="90" height="74" rx="13" fill="#eef5ff"/><text x="249" y="245" font-size="35" font-weight="750" fill="#0c5bcb" text-anchor="middle" letter-spacing="0">A</text><rect x="336" y="195" width="90" height="74" rx="13" fill="#75f0e3"/><text x="380" y="245" font-size="35" font-weight="750" fill="#0b2c55" text-anchor="middle" letter-spacing="0">U</text><text x="48" y="343" font-size="30" font-weight="700" fill="#0b2c55" text-anchor="start" letter-spacing="0">Layer 2</text><rect x="205" y="296" width="90" height="74" rx="13" fill="#eef5ff"/><text x="249" y="346" font-size="35" font-weight="750" fill="#0c5bcb" text-anchor="middle" letter-spacing="0">B</text><rect x="336" y="296" width="90" height="74" rx="13" fill="#eef5ff"/><text x="380" y="346" font-size="35" font-weight="750" fill="#0c5bcb" text-anchor="middle" letter-spacing="0">C</text><text x="48" y="444" font-size="30" font-weight="700" fill="#0b2c55" text-anchor="start" letter-spacing="0">Layer 3</text><rect x="205" y="397" width="90" height="74" rx="13" fill="#eef5ff"/><text x="249" y="447" font-size="35" font-weight="750" fill="#0c5bcb" text-anchor="middle" letter-spacing="0">D</text><rect x="336" y="397" width="90" height="74" rx="13" fill="#75f0e3"/><text x="380" y="447" font-size="35" font-weight="750" fill="#0b2c55" text-anchor="middle" letter-spacing="0">U</text><text x="284" y="544" font-size="24" font-weight="500" fill="#516b8c" text-anchor="middle" letter-spacing="0">Both calls to U use the same weights.</text></g>
+</svg>
