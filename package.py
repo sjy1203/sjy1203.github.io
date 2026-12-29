@@ -170,7 +170,7 @@ def main():
     def check_contacts(name):
         if re.search(r'(?i)mailto[:]|[\w.+-]+@[\w.-]+\.[a-z]{2,}',read(name)):
             raise ValueError(f'Unexpected contact address in {name}')
-    for name in ('index.html','media.js','app.js','style.css','FONT-LICENSES.txt','README.md','compare.html'):
+    for name in ('index.html','media.js','app.js','visitors.js','style.css','FONT-LICENSES.txt','README.md','README.zh-CN.md','compare.html'):
         if (root/name).is_file():
             check_contacts(name)
     person=json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>',homepage,re.S)[1])
@@ -217,7 +217,7 @@ def main():
             css+='\n'+read('atlas/atlas.css')
             code+=read('atlas/search.js')+'\n'
         code+=read('app.js')+'\n'
-        if src=='index.html':code+=read('atlas/atlas.js')+'\n'
+        if src=='index.html':code+=read('atlas/atlas.js')+'\n'+read('visitors.js')+'\n'
         code+='</script>'
         page=page.replace('<link rel="stylesheet" href="style.css">','<style>\n'+css+'\n</style>')
         page=re.sub(r'<script defer src="(?:app|media)\.js"></script>','',page)
@@ -231,7 +231,8 @@ def main():
     # The local comparison page is kept outside the deployment archive.
     if (root/'compare.html').exists():
         standalone('compare.html','Headline-Options.html')
-    names=['.nojekyll','index.html','style.css','app.js','media.js','FONT-LICENSES.txt','README.md','package.py',*pages,*sorted(files|media)]
+    names=['.nojekyll','index.html','style.css','app.js','media.js','visitors.js','FONT-LICENSES.txt',
+           'README.md','README.zh-CN.md','package.py',*pages,*sorted(files|media)]
     # Resolve dependencies from each page. Absolute site paths break under
     # a GitHub Pages repository prefix, as do home-relative paths inside a subpage.
     for name in names:

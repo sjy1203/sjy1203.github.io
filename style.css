@@ -1130,3 +1130,104 @@ html[data-work-first]:lang(zh) .intro .hello-copy h1.line{font-size:clamp(33px,4
   [data-work-first] .updates{margin:20px 0}
   [data-work-first] .media-toggle,[data-work-first] .work-media{display:none!important}
 }
+
+/* A small, folded companion to the Research Atlas. */
+.bottom{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  column-gap:10px;row-gap:0;align-items:center
+}
+.bottom .byline{justify-self:start}
+#to-home{grid-column:3;justify-self:end}
+#visitor-atlas{
+  color:var(--quiet);min-height:36px;gap:6px;
+  letter-spacing:-.012em;scroll-margin-top:16px
+}
+#visitor-atlas:is(:hover,:focus-visible,[aria-expanded=true]){color:var(--accent)}
+#visitor-atlas .icon{transition:transform .24s}
+#visitor-atlas[aria-expanded=true] .icon{transform:rotate(180deg)}
+.visitor-globe{transition:transform .32s}
+#visitor-atlas:is(:hover,:focus-visible) .visitor-globe{transform:rotate(-15deg)}
+#visitor-panel{grid-column:1/-1;min-width:0;overflow-anchor:none}
+.visitor-body{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(184px,25%);
+  gap:clamp(26px,4vw,54px);align-items:center;min-height:281px;
+  padding:20px 0 3px;color:var(--text)
+}
+.visitor-wait{grid-column:1/-1;text-align:center;color:var(--quiet)}
+.visitor-world{position:relative;aspect-ratio:750/330;color:color-mix(in srgb,var(--quiet) 48%,var(--page))}
+[data-theme=dark] .visitor-world{color:color-mix(in srgb,var(--quiet) 53%,var(--page))}
+.visitor-world svg{width:100%;height:auto}
+.visitor-pin{
+  position:absolute;display:grid;place-items:center;width:26px;height:26px;
+  transform:translate(-50%,-50%);cursor:pointer;touch-action:manipulation
+}
+.visitor-pin:before,.visitor-pin:after{
+  content:"";border-radius:50%;position:absolute;pointer-events:none
+}
+.visitor-pin:before{
+  width:var(--diameter);height:var(--diameter);background:var(--accent);
+  box-shadow:0 0 0 1.4px var(--page),0 0 0 3.5px color-mix(in srgb,var(--accent) 16%,transparent)
+}
+.visitor-pin:after{
+  width:18px;height:18px;border:1px solid var(--accent);transform:scale(.5);opacity:0;
+  transition:opacity .18s,transform .22s
+}
+.visitor-pin.active{z-index:1}
+.visitor-pin.active:after{transform:scale(1);opacity:.85}
+.visitor-tag{
+  z-index:2;position:absolute;pointer-events:none;white-space:nowrap;
+  background:var(--page);color:var(--accent);padding:2px 6px;line-height:1.3;
+  font-size:13px;font-weight:550;transform:translate(-50%,calc(-100% - 14px))
+}
+.visitor-tag.below{transform:translate(-50%,14px)}
+.visitor-tag.west{margin-left:24px}
+.visitor-tag.east{margin-left:-24px}
+.visitor-aside{min-width:0;color:var(--quiet);font-size:13.5px}
+.visitor-empty p{font:400 25px/1.18 var(--book);color:var(--ink);margin-bottom:7px;letter-spacing:-.03em}
+.visitor-labels{display:flex;align-items:baseline;justify-content:space-between;font-size:12px;margin-bottom:7px}
+.visitor-labels strong{font-weight:550;color:var(--ink)}
+#visitor-panel[data-preview] .visitor-labels strong{color:var(--accent)}
+.visitor-list{max-height:192px;overflow:auto;overscroll-behavior:contain;list-style:none;padding:0;margin:0}
+.visitor-list button{display:flex;width:100%;justify-content:space-between;text-align:left;color:var(--text);min-height:32px}
+.visitor-list button span+span{font:400 12.5px/1.5 var(--code);color:var(--quiet)}
+.visitor-list button:focus-visible{outline-offset:-1px}
+.visitor-list button:is(.active,:hover,:focus-visible),.visitor-list button.active span+span,
+.visitor-mode:is(:hover,:focus-visible){color:var(--accent)}
+.visitor-mode{font-size:12.5px;color:var(--quiet);min-height:32px;margin-top:8px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--strong-line)}
+.visitor-empty:not([hidden])~.visitor-mode{color:var(--accent);text-decoration-color:currentColor}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes visit-in{from{opacity:0;transform:scale(.45)}to{opacity:1;transform:scale(1)}}
+  .visitor-pin:before{animation:visit-in .28s ease-out backwards}
+  .visitor-pin:nth-child(2n):before{animation-delay:.06s}
+  .visitor-pin:nth-child(3n):before{animation-delay:.12s}
+}
+@media(max-width:640px){
+  /* Reserve the map and caption while the lazy script is in flight. */
+  .visitor-body{
+    grid-template-columns:1fr;gap:12px;padding:18px 0 0;
+    min-height:calc(min(100vw - 2 * var(--gutter),450px) * .44 + 124px)
+  }
+  .visitor-world{width:100%;max-width:450px;margin-inline:auto}
+  .visitor-world svg path{stroke-width:3.35}
+  .visitor-world{color:color-mix(in srgb,var(--quiet) 64%,var(--page))}
+  [data-theme=dark] .visitor-world{color:color-mix(in srgb,var(--quiet) 67%,var(--page))}
+  .visitor-aside{width:100%;max-width:450px;margin-inline:auto}
+  .visitor-aside:has(.visitor-report[hidden]){text-align:center}
+  .visitor-empty p{font-size:22px;margin-bottom:4px}
+  .visitor-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:26px}
+  .visitor-list button{min-height:37px}
+  .visitor-pin{width:24px;height:24px}
+  .visitor-pin:before{width:calc(var(--diameter) * .78);height:calc(var(--diameter) * .78)}
+  .visitor-tag{font-size:12px}
+}
+@media(max-width:465px){
+  .bottom{grid-template-columns:minmax(0,1fr) auto auto;column-gap:14px;font-size:13px}
+  #to-home span{display:none}
+  #to-home{justify-content:center;width:32px}
+  #visitor-atlas{gap:4px}
+}
+@media(max-width:350px){
+  .bottom{column-gap:7px;font-size:12px}
+  #visitor-atlas .visitor-globe{display:none}
+  .visitor-list{column-gap:16px}
+}

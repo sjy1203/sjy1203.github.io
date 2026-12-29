@@ -53,10 +53,8 @@
   const atlasPage=root.hasAttribute('data-atlas-page');
   const portable=typeof EMBEDDED!=='undefined';
   const onDisk=location.protocol==='file:';
-  if(study||atlasPage){
-    const language=new URLSearchParams(location.search).get('lang');
-    if(language==='en'||language==='zh')en=language==='en';
-  }
+  const language=new URLSearchParams(location.search).get('lang');
+  if(language==='en'||language==='zh')en=language==='en';
   function fade(what){
     const name='switching-'+what;
     root.classList.add(name);
@@ -92,11 +90,25 @@
     themeLabel();
   };
   $('language').onclick=()=>{
+    const visitorPanel=$('visitor-panel');
+    // A sticky header receiving focus can nudge the footer just past the fold.
+    const keepFooter=visitorPanel&&!visitorPanel.hidden&&!root.hasAttribute('data-atlas-open')&&
+      visitorPanel.closest('footer').getBoundingClientRect().top<innerHeight+24;
     fade('language');
     en=!en;
     storage.set('language',tr('en','zh'));
+    if(!study&&!atlasPage&&(language==='en'||language==='zh')){
+      const url=new URL(location.href);
+      url.searchParams.set('lang',tr('en','zh'));
+      try{history.replaceState(history.state,'',url)}catch{}
+    }
     localize();
     if(study)showStudy(true);
+    if(keepFooter)requestAnimationFrame(()=>{
+      const follow=()=>{if(!visitorPanel.hidden)visitorPanel.closest('footer').scrollIntoView({block:'end'})};
+      follow();
+      document.fonts?.ready.then(follow);
+    });
   };
   if(atlasPage){localize();return}
   const viewer=$('viewer'),finder=$('finder'),stage=$('stage');
@@ -526,6 +538,92 @@
     for(const event of ['hashchange','pagehide','beforeprint','resize'])window.addEventListener(event,settle);
     document.addEventListener('site-language',settle);
     reduced.addEventListener?.('change',settle);
+    // Keep the map and country data off the critical path. The portable
+    // edition already contains the renderer and never loads a remote file.
+    const visitors=$('visitor-atlas'),visitorPanel=$('visitor-panel');
+    if(visitors&&visitorPanel){
+      let mapLoading=false;
+      const isOpen=()=>visitors.getAttribute('aria-expanded')==='true';
+      const linked=()=>['#visitor-atlas','#visitor-preview'].includes(location.hash);
+      function positionMap(){
+        if(isOpen()&&linked()&&!root.hasAttribute('data-atlas-open')){
+          visitors.closest('footer').scrollIntoView({block:'end'});
+        }
+      }
+      function loadMap(){
+        if(mapLoading||visitorPanel.dataset.ready)return;
+        const wait=visitorPanel.querySelector('.visitor-wait');
+        wait.textContent=tr('Loading map…','正在加载地图…');
+        if(portable){mountVisitorAtlas(visitorPanel);return}
+        mapLoading=true;
+        const script=document.createElement('script');
+        script.src='visitors.js';
+        script.onload=()=>{
+          mapLoading=false;
+          const visible=box(visitors).top>=0&&box(visitors).top<innerHeight;
+          mountVisitorAtlas(visitorPanel);
+          if(visible&&isOpen()&&!folds.has(visitors))visitorPanel.scrollIntoView({block:'nearest'});
+        };
+        script.onerror=()=>{
+          mapLoading=false;
+          script.remove();
+          const retry=document.createElement('button');
+          retry.type='button';
+          retry.dataset.zh='地图加载失败，点击重试';
+          retry.dataset.en='Couldn’t load the map. Retry';
+          retry.textContent=tr(retry.dataset.en,retry.dataset.zh);
+          retry.onclick=loadMap;
+          wait.removeAttribute('data-zh');
+          wait.replaceChildren(retry);
+        };
+        document.head.append(script);
+      }
+      function toggleVisitors(open,direct=false){
+        visitors.setAttribute('aria-expanded',String(open));
+        if(open)loadMap();
+        const apply=()=>{
+          visitorPanel.hidden=!open;
+          if(!open&&visitorPanel.hasAttribute('data-preview')){
+            visitorPanel.removeAttribute('data-preview');
+            visitorPanel.dispatchEvent(new Event('visitor-view'));
+          }
+        };
+        if(direct){
+          settle();
+          apply();
+          requestAnimationFrame(positionMap);
+        }else{
+          unfold(visitors,[visitorPanel],open,apply,{anchor:visitors,items:[visitorPanel.firstElementChild]});
+        }
+      }
+      function visitLink(){
+        if(!linked())return;
+        visitorPanel.toggleAttribute('data-preview',location.hash==='#visitor-preview');
+        visitorPanel.dispatchEvent(new Event('visitor-view'));
+        toggleVisitors(true,true);
+      }
+      visitors.hidden=false;
+      visitors.onclick=()=>{
+        if(isOpen()&&linked()){
+          try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+        }
+        toggleVisitors(!isOpen());
+      };
+      visitors.closest('footer').addEventListener('keydown',event=>{
+        if(event.key==='Escape'&&isOpen()){
+          visitors.focus({preventScroll:true});
+          visitors.click();
+        }
+      });
+      window.addEventListener('hashchange',visitLink);
+      // On a narrow screen, font reflow and scroll restoration can move a
+      // freshly loaded fragment away from the footer after the first layout.
+      if(linked())window.addEventListener('pageshow',()=>{
+        requestAnimationFrame(positionMap);
+        document.fonts?.ready.then(positionMap);
+      },{once:true});
+      visitLink();
+    }
     // Each date is one group. Without scripts the complete list stays readable.
     const updateRows=all('#timeline > li');
     const filters=all('#update-filters button');
@@ -1237,4 +1335,64 @@
     }
     frame.click();
   });
+})();
+
+// The public Umami website ID only enables writes. No API credentials or
+// share links belong in the site. The private report is never read here.
+(() => {
+  const websiteId='726dfb38-a65a-4056-9b4a-afdbc9d9b377';
+  if(!websiteId||location.origin!=='https://sjy1203.github.io'||typeof EMBEDDED!=='undefined'||
+     location.hash==='#visitor-preview'||navigator.globalPrivacyControl||
+     ['1','yes'].includes(navigator.doNotTrack))return;
+
+  // Each HTML document is one page. The atlas, language switcher, timeline
+  // and diagrams update history and fragments without triggering pageviews.
+  const canonical=document.querySelector('link[rel="canonical"]');
+  if(!canonical)return;
+  const url=new URL(canonical.href).pathname;
+  let referrer='';
+  try{
+    const source=new URL(document.referrer);
+    if(/^https?:$/.test(source.protocol)&&source.origin!==location.origin)referrer=source.origin+'/';
+  }catch{}
+  const tracker=document.createElement('script');
+  tracker.src='https://cloud.umami.is/script.js';
+  tracker.async=true;
+  tracker.referrerPolicy='no-referrer';
+  Object.assign(tracker.dataset,{
+    websiteId,domains:location.hostname,autoTrack:'false',doNotTrack:'true',
+    excludeHash:'true',excludeSearch:'true'
+  });
+  tracker.onload=()=>{
+    if(typeof window.umami?.track!=='function')return;
+    const record=name=>{
+      // Send a canonical path and a referring origin. Never forward a search
+      // term, URL parameters, form values, a profile or an outbound URL.
+      window.umami.track(({website,hostname,title,language})=>
+        ({website,hostname,title,language,url,referrer,...(name?{name}:{})}));
+    };
+    record();
+    const papers=new Map();
+    const library=document.getElementById('atlas-data');
+    if(library){
+      for(const paper of JSON.parse(library.textContent).works)papers.set(paper.href,paper.short);
+    }
+    for(const item of document.querySelectorAll('article.work')){
+      const link=item.querySelector('h3 a');
+      if(link)papers.set(link.href,item.querySelector('[data-short]')?.dataset.short||link.textContent.trim());
+    }
+    const study=document.documentElement.dataset.study;
+    if(study){
+      const paper=document.getElementById('figure-source');
+      if(paper)papers.set(paper.href,document.querySelector('[data-short]')?.dataset.short||
+        document.getElementById('figure-title').textContent.trim());
+    }
+    document.addEventListener('click',event=>{
+      const link=event.target.closest?.('a,button');
+      if(!link)return;
+      if(link.dataset.media==='gdhc-film')record('Video · GDHC');
+      else if(papers.has(link.href))record('Paper · '+papers.get(link.href));
+    },true);
+  };
+  document.head.append(tracker);
 })();
