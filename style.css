@@ -116,8 +116,8 @@ html.unfolding,html.unfolding body,#timeline-more,#past{overflow-anchor:none}
 #long-bio p{color:var(--text);font-size:16.5px;line-height:1.7;margin-top:13px;text-wrap:pretty}
 #long-bio .highlight{white-space:nowrap;font-weight:600;color:var(--ink)}
 #long-bio .highlight:is(:hover,:focus-visible){color:var(--accent)}
-#long-bio a,#long-bio .keep,.ernie-series{white-space:nowrap}
-.ernie-series{display:inline-block}
+/* Keep individual links and dates together, not the entire list of versions. */
+#long-bio a,#long-bio .keep{white-space:nowrap}
 /* Work and education follow the expanded biography, under the portrait on wider screens. */
 #long-bio:not([open]) .bio-copy,#long-bio:not([open])~.portrait-column .affiliations{display:none}
 .alma{min-width:0;list-style:none;padding:0;margin:19px 0 0;display:grid;gap:12px}
@@ -158,7 +158,6 @@ html.unfolding,html.unfolding body,#timeline-more,#past{overflow-anchor:none}
 html:lang(zh) .bio p{letter-spacing:0}
 html:lang(zh) .line em{font-style:normal;letter-spacing:inherit}
 html:lang(zh) #long-bio p{line-height:1.87}
-html:lang(zh) #long-bio p:nth-child(2),html:lang(zh) #long-bio p:nth-child(3){text-wrap:balance}
 noscript p{margin-top:14px;color:var(--quiet);font-size:14px}
 
 .rule{font-size:21px;font-weight:640;letter-spacing:-.035em;line-height:1.4;gap:14px}
